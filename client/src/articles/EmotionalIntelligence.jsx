@@ -1,0 +1,121 @@
+const EmotionalIntelligence = () => (
+    <>
+        <p className="lead-paragraph">Maybe you’ve felt it too.</p>
+        <p>You join a meeting, and someone casually mentions that a chatbot wrote half their code. Another colleague shares that AI summarized a legal document in seconds. Meanwhile, your own inbox is now full of AI-generated drafts.</p>
+        <p>The pace is wild.</p>
+        <p>And yet, right in the middle of all this technological speed, something unexpected keeps happening: when it comes to the moments that matter—tension in a team, a nervous client call, a friend at work who suddenly goes quiet—everyone still turns to the human in the room.</p>
+        <p>It’s almost ironic.</p>
+        <p>The more intelligent our tools become, the more valuable our emotional intelligence becomes.</p>
+    
+        <h2 id="what-is-eq">So… What Exactly Is EQ?</h2>
+        <p>If IQ is about thinking, EQ is about feeling. Not in a dramatic way—more in a “I understand what’s going on with myself and others” way.</p>
+        <p>EQ is made up of a few simple things we’ve been practicing our whole lives:</p>
+        <ul>
+            <li>Noticing your own emotions before they run the show</li>
+            <li>Managing stress without snapping</li>
+            <li>Understanding what someone else might be feeling</li>
+            <li>Communicating in a way people actually want to listen to</li>
+            <li>Motivating yourself from within rather than waiting for applause or fear</li>
+        </ul>
+        <p>It’s not personality. It’s not a zodiac sign. It’s not about being “nice.”</p>
+        <p>It’s the skill that sits quietly underneath every smooth conversation and every healthy relationship.</p>
+        <p>And these days, it’s becoming the secret ingredient behind effective work.</p>
+    
+        <h2 id="why-eq-matters">Why EQ Matters More Now (In the Age of AI)</h2>
+        <p>Let’s talk about the elephant in the workplace: AI is really, really good at logical stuff now. Data crunching? Done. Pattern detection? Better than us. Drafting? Faster than us. Even coding? According to multiple industry reports, a growing percentage of professional code is AI-assisted.</p>
+        <p>So where does that leave humans?</p>
+        <p>Interestingly… in a pretty exciting place.</p>
+    
+        <h3>1. AI can process, but humans connect</h3>
+        <p>A tool might analyze millions of data points.</p>
+        <p>But explaining those findings to someone who’s stressed, confused, or skeptical?</p>
+        <p>That’s still a job for us.</p>
+        <p>And not because AI isn’t smart enough, but because trust doesn’t come from clean data—it comes from human presence.</p>
+    
+        <h3>2. High-EQ work is becoming the “safe” work</h3>
+        <p>Look at growth areas in the job market: healthcare, education, sales, product management, leadership roles.</p>
+        <p>They’re all rooted in people skills—listening, empathizing, resolving, encouraging.</p>
+        <p>The World Economic Forum’s recent skills outlook (2023) puts empathy, resilience, and leadership in the top tier of rising skills. Not because they’re trendy, but because they’re hard to automate.</p>
+        <p>You can outsource spreadsheets.</p>
+        <p>You can’t outsource emotional nuance.</p>
+    
+        <h3>3. EQ is a performance multiplier</h3>
+        <p>You’ve probably noticed this yourself. There’s always that one manager who makes you want to give your best, or that teammate who calms the room instantly. They’re not necessarily the smartest person on paper—but the team performs better because of them.</p>
+        <p>Studies have shown that many top performers display strong EQ (exact percentages vary—but the trend is consistent across research).</p>
+        <p>It’s the difference between a team that works and a team that works together.</p>
+    
+        <h3>4. AI can imitate empathy… but only on the surface</h3>
+        <p>Sure, AI can generate empathetic language. It can guess the tone. It can recommend what to say when someone is frustrated.</p>
+        <p>But compassion isn’t a script—it’s a felt experience.</p>
+        <p>You know when someone is genuinely listening versus following a checklist.</p>
+        <p>That’s what sets EQ apart: it’s human-authored, not machine-generated.</p>
+    
+        <h2 id="for-individuals">For Individuals: How EQ Helps You Thrive in an AI-Heavy Workplace</h2>
+        <p>Let’s get practical—not with exercises or tests, but with the why.</p>
+    
+        <h3>1. EQ makes conversations easier</h3>
+        <p>When tensions rise, EQ helps you avoid spirals, misunderstandings, awkward silences, or unnecessary conflict.</p>
+    
+        <h3>2. EQ makes you someone people trust</h3>
+        <p>In a world where AI is doing more “thinking,” humans who can communicate with warmth stand out instantly.</p>
+    
+        <h3>3. EQ makes you adaptable</h3>
+        <p>New tools, new processes, new AI features—change is everywhere.</p>
+        <p>EQ helps you stay grounded through it.</p>
+    
+        <h3>4. EQ opens more career doors</h3>
+        <p>Across roles—from tech to sales to management—people skills are becoming the differentiator.</p>
+        <p>You can teach someone a new tool.</p>
+        <p>You can’t teach them curiosity, kindness, or self-awareness in a single training video.</p>
+    
+        <h2 id="for-companies">For Companies and Leaders: EQ Isn’t Optional Anymore</h2>
+        <p>Organizations spend millions on technology upgrades but often ignore the emotional systems that actually keep teams functioning. And in an AI-driven world, this becomes even riskier.</p>
+    
+        <h3>1. Hire for emotional clarity, not just competence</h3>
+        <p>When interviews include behavioral questions about conflict, compassion, listening, or working across differences, teams end up healthier.</p>
+    
+        <h3>2. Onboarding should include human connection</h3>
+        <p>Buddy programs, storytelling sessions, team rituals—anything that gives people emotional anchors.</p>
+    
+        <h3>3. Create psychological safety as a default, not a perk</h3>
+        <p>When people feel safe to speak, ask, question, and admit mistakes, everything improves: innovation, collaboration, and retention.</p>
+    
+        <h3>4. Watch out for “performative empathy”</h3>
+        <p>Nothing kills trust faster than pretending to care. Real empathy is grounded, specific, and backed by action.</p>
+    
+        <h3>5. EQ impacts business outcomes more than people realize</h3>
+        <p>It shows up in:</p>
+        <ul>
+            <li>lower attrition</li>
+            <li>higher customer satisfaction</li>
+            <li>better team velocity</li>
+            <li>fewer escalations</li>
+            <li>stronger client relationships</li>
+        </ul>
+        <p>No AI update can replace that.</p>
+    
+        <h2 id="conclusion">Conclusion: The Human Edge We Need to Protect</h2>
+        <p>Here’s the truth:</p>
+        <p>AI will keep getting smarter. It will handle more tasks, more quickly, and with fewer mistakes. But that doesn’t make us obsolete. It makes our humanity more valuable.</p>
+        <p>EQ is where we comfort, connect, inspire, reassure, redirect, and collaborate.</p>
+        <p>It’s where we become more than our job descriptions.</p>
+        <p>It’s where real work—not the technical kind, but the human kind—actually happens.</p>
+        <p>So as AI accelerates our workflows, maybe EQ is what slows us down just enough to understand each other again.</p>
+    
+        <div className="call-to-action">
+            <h3>Call to Action</h3>
+            <p>Share this with someone who leads people.</p>
+            <p>Bring it to your next team meeting.</p>
+            <p>Start a conversation about what your workplace looks like when emotions aren’t an afterthought.</p>
+            <p>Because the future of work isn’t just intelligent.</p>
+            <p>It’s emotional.</p>
+        </div>
+    
+        <div className="tldr-section">
+            <h3>TL;DR</h3>
+            <p>AI is taking over logical, data-heavy tasks, but it can’t replace emotional intelligence—our ability to connect, empathize, and navigate complex human moments. EQ is becoming the most valuable currency in workplaces shaped by AI. It shows up in trust, leadership, collaboration, and the everyday emotional moments that tools simply can’t handle. In the age of automation, EQ isn’t a “soft skill”—it’s the human advantage.</p>
+        </div>
+    </>
+);
+
+export default EmotionalIntelligence;

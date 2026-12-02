@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import articles from '../articles';
 
 const Blogs = () => {
     return (
@@ -6,12 +7,14 @@ const Blogs = () => {
             <div className="container">
                 <h2 className="section-title">Latest Writing</h2>
                 <div className="blogs-grid">
-                    <article className="blog-card">
-                        <span className="blog-date">Nov 26, 2024</span>
-                        <h3>Emotional Intelligence</h3>
-                        <p>In an AI-driven world, emotional intelligence is becoming the human edge at work. A conversational look at why EQ matters more than ever.</p>
-                        <Link to="/article/emotional-intelligence" target="_blank" rel="noopener noreferrer" className="read-more">Read Article &rarr;</Link>
-                    </article>
+                    {articles.map(({ slug, title, date, excerpt }) => (
+                        <article className="blog-card" key={slug}>
+                            <span className="blog-date">{date}</span>
+                            <h3>{title}</h3>
+                            <p>{excerpt}</p>
+                            <Link to={`/article/${slug}`} target="_blank" rel="noopener noreferrer" className="read-more">Read Article &rarr;</Link>
+                        </article>
+                    ))}
                 </div>
             </div>
         </section>

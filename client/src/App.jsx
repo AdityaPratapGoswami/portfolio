@@ -7,7 +7,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/article/emotional-intelligence" element={<ArticlePage />} />
+      <Route path="/article/:slug" element={<ArticlePage />} />
       <Route path="/project/okr-task-tracker" element={<TaskTrackerPage />} />
     </Routes>
   );

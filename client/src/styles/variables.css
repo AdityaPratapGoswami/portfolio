@@ -9,12 +9,17 @@
     /* Black for monochrome look */
     --border-color: #E5E7EB;
 
-    /* Spacing */
-    --space-xs: 0.5rem;
-    --space-sm: 1rem;
-    --space-md: 2rem;
-    --space-lg: 4rem;
-    --space-xl: 8rem;
+    /* Spacing: golden-ratio scale, 1rem x phi^n (phi = 1.618) */
+    --phi: 1.618;
+    --space-3xs: 0.236rem;  /* phi^-3 */
+    --space-2xs: 0.382rem;  /* phi^-2 */
+    --space-xs: 0.618rem;   /* phi^-1 */
+    --space-sm: 1rem;       /* phi^0 */
+    --space-md: 1.618rem;   /* phi^1 */
+    --space-ml: 2.618rem;   /* phi^2 */
+    --space-lg: 4.236rem;   /* phi^3 */
+    --space-xl: 6.854rem;   /* phi^4 */
+    --space-2xl: 11.09rem;  /* phi^5 */
 
     /* Grid */
     --container-width: 1200px;
@@ -32,20 +37,23 @@
     --font-body: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
 
-    --fs-9xl: clamp(3.25rem, 8vw, 7rem);
-    --fs-6xl: clamp(2.25rem, 5vw, 3.75rem);
-    --fs-4xl: 2rem;
-    --fs-3xl: 1.5rem;
-    --fs-2xl: 1.25rem;
-    --fs-xl: 1.125rem;
-    --fs-base: 1rem;
-    --fs-sm: 0.875rem;
-    --fs-xs: 0.75rem;
+    /* Type scale: golden ratio. Whole steps are 1rem x phi^n;
+       half steps (x sqrt(phi) = 1.272) only where a whole step is too coarse.
+       Fluid sizes clamp between two golden steps. */
+    --fs-9xl: clamp(2.618rem, 8vw, 6.854rem);   /* phi^2 .. phi^4 */
+    --fs-6xl: clamp(2.618rem, 5vw, 4.236rem);   /* phi^2 .. phi^3 */
+    --fs-4xl: 2.618rem;   /* phi^2 */
+    --fs-3xl: 1.618rem;   /* phi^1 */
+    --fs-2xl: 1.272rem;   /* phi^0.5 */
+    --fs-xl: 1.272rem;    /* phi^0.5 */
+    --fs-base: 1rem;      /* phi^0 */
+    --fs-sm: 0.786rem;    /* phi^-0.5 */
+    --fs-xs: 0.786rem;    /* phi^-0.5 */
 
     --lh-tight: 0.95;
     --lh-snug: 1.1;
-    --lh-normal: 1.5;
-    --lh-relaxed: 1.65;
+    --lh-normal: 1.618;   /* phi */
+    --lh-relaxed: 1.618;  /* phi */
 
     --tracking-display: -0.04em;
     --tracking-title: -0.02em;
