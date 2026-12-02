@@ -12,10 +12,18 @@ const Navbar = () => {
         setIsMenuOpen(false);
     };
 
+    // Scroll to the top without leaving a #hash in the address bar
+    const goHome = (e) => {
+        e.preventDefault();
+        closeMenu();
+        window.history.replaceState(null, '', window.location.pathname);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     return (
         <nav className="navbar">
             <div className="container">
-                <a href="#hero" className="logo">APG.</a>
+                <a href="/" className="logo" onClick={goHome}>APG.</a>
 
                 {/* Desktop Nav */}
                 <ul className="nav-links">
