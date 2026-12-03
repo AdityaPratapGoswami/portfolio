@@ -216,6 +216,46 @@
     }
 }
 
+/* Articles index (/article) */
+.articles-index {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.articles-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.articles-list li {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.articles-list-item {
+    display: block;
+    padding: var(--space-md) 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.articles-list-item h2 {
+    font-size: var(--fs-3xl);
+    margin: var(--space-2xs) 0 var(--space-xs);
+    transition: opacity var(--transition-fast);
+}
+
+.articles-list-item p {
+    margin: 0;
+    font-size: var(--fs-base);
+    color: var(--text-secondary);
+}
+
+.articles-list-item:hover h2 {
+    opacity: 0.618;
+}
+
 /* Inline aside, e.g. a warning line inside an article */
 .article-content .article-aside {
     border-left: 2px solid var(--text-primary);
