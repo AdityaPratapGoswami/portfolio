@@ -51,6 +51,7 @@ const EXPERIENCES = [
 ];
 
 const N = EXPERIENCES.length;
+const HOLD = 0.618; // share of each step where the card stays still
 const pad = (n) => String(n).padStart(2, '0');
 
 const Card = ({ exp, index }) => (
@@ -95,13 +96,19 @@ const Experience = () => {
 
     const onProgress = (p) => {
         if (!pinned || !cardsRef.current) return;
-        // Half a step of dwell at each end, then one card per golden slice of scroll
-        const f = Math.min(N - 1, Math.max(0, p * N - 0.5));
+        // Half a step of dwell at each end. Within each step the card holds still for
+        // 61.8% of the scroll and only moves in the middle 38.2%, eased.
+        const raw = Math.min(N - 1, Math.max(0, p * N - 0.5));
+        const k = Math.floor(raw);
+        const t = Math.min(1, Math.max(0, (raw - k - HOLD / 2) / (1 - HOLD)));
+        const f = k + t * t * (3 - 2 * t);
         cardsRef.current.querySelectorAll('.xp-card').forEach((card, i) => {
             const d = i - f;
             const a = Math.abs(d);
-            card.style.transform =
-                `translateY(${d * 38.2}%) rotateX(${-d * 14.6}deg) scale(${1 - Math.min(a, 1) * 0.0618})`;
+            // A settled card drops its transform so the text renders sharp, not as a bitmap
+            card.style.transform = a < 0.001
+                ? 'none'
+                : `translateY(${d * 38.2}%) rotateX(${-d * 14.6}deg) scale(${1 - Math.min(a, 1) * 0.0618})`;
             card.style.opacity = Math.max(0, 1 - a * 1.618).toFixed(3);
             card.style.zIndex = String(N - Math.round(a));
             card.style.pointerEvents = a < 0.5 ? 'auto' : 'none';
@@ -124,7 +131,7 @@ const Experience = () => {
             id="experience"
             ref={sectionRef}
             className={`experience-section xp ${pinned ? 'xp--pinned' : 'xp--static'}`}
-            style={pinned ? { height: `calc(100vh + ${N} * 61.8vh)` } : undefined}
+            style={pinned ? { height: `calc(100vh + ${N} * 100vh)` } : undefined}
         >
             <div className="xp-sticky">
                 <div className="container">
