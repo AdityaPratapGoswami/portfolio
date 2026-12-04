@@ -41,7 +41,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <p>&copy; 2025 Aditya Pratap Goswami. All rights reserved.</p>
+                    <p>&copy; 2026 Aditya Pratap Goswami. All rights reserved, if I have any.</p>
                 </div>
             </div>
         </footer>
