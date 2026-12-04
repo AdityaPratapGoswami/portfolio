@@ -115,18 +115,32 @@
     filter: none;
 }
 
+/* Phones: the slabs become a skyline along the bottom, clear of all text */
 @media (max-width: 768px) {
+    .hero-section {
+        align-items: flex-start;
+        min-height: 100svh;
+        padding-top: var(--space-2xl);
+    }
+
     .hero-slabs {
-        opacity: 0.618;
+        height: 38.2%;
+        gap: 1.618vw;
     }
 
-    .hero-slab:nth-child(n + 4) {
-        display: none;
+    .hero-slab { --w: 6.18vw; }
+    .hero-slab:nth-child(2) { --w: 7.42vw; }
+    .hero-slab:nth-child(3) { --w: 8.5vw; }
+    .hero-slab:nth-child(4) { --w: 9.7vw; }
+    .hero-slab:nth-child(5) { --w: 11.09vw; }
+
+    .hero-slab {
+        border-radius: var(--space-sm) var(--space-sm) 0 0;
     }
 
-    .hero-slab { --w: 4.236vw; }
-    .hero-slab:nth-child(2) { --w: 6.18vw; }
-    .hero-slab:nth-child(3) { --w: 6.854vw; }
+    .hero-centered h1 {
+        font-size: clamp(2.618rem, 12.36vw, 4.236rem);
+    }
 }
 
 /* Centred hero: name, tagline and buttons stand between the slabs */
@@ -597,6 +611,196 @@
     translate: 0 0;
 }
 
+/* ============================== PHONES ============================== */
+/* Experience: swipe one card at a time */
+@media (max-width: 899px) {
+    .xp--static .xp-cards {
+        display: flex;
+        gap: var(--space-sm);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        margin: 0 calc(-1 * var(--space-sm));
+        padding: 0 var(--space-sm);
+        scroll-padding: 0 var(--space-sm);
+        align-items: flex-start; /* each card keeps its own height */
+    }
+
+    .xp--static .xp-stage {
+        gap: 0;
+    }
+
+    .xp--static .xp-cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .xp--static .xp-card {
+        flex: 0 0 85.4%; /* the next card peeks in at the edge */
+        scroll-snap-align: start;
+    }
+
+    .xp--static .xp-count {
+        display: none; /* the counter above the strip already says it */
+    }
+
+    .experience-section .section-title-row {
+        flex-wrap: wrap;
+    }
+}
+
+.xp-dots {
+    order: -1; /* sits above the strip, so it never drifts with card height */
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+}
+
+.xp-dots button {
+    width: var(--space-xs);
+    height: var(--space-xs);
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: var(--border-color);
+    cursor: pointer;
+    transition: width 0.382s var(--ease-out), background 0.382s var(--ease-out);
+}
+
+.xp-dots button.active {
+    width: var(--space-md);
+    border-radius: var(--border-radius-pill);
+    background: var(--text-primary);
+}
+
+.xp-dots span {
+    margin-left: var(--space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+    .xp--static .xp-dots {
+        display: none;
+    }
+}
+
+/* Editorial phone menu */
+@media (max-width: 768px) {
+    .mobile-menu {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: space-between;
+        padding: var(--space-2xl) var(--space-md) var(--space-lg);
+    }
+
+    .mobile-nav-links {
+        text-align: left;
+        gap: 0;
+        counter-reset: none;
+    }
+
+    .mobile-nav-links li {
+        border-bottom: 1px solid var(--border-color);
+        opacity: 0;
+        translate: 0 var(--space-md);
+        transition: opacity 0.618s var(--ease-out), translate 0.618s var(--ease-out);
+    }
+
+    .mobile-nav-links a {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-sm);
+        padding: var(--space-sm) 0;
+        font-size: var(--fs-3xl);
+    }
+
+    .mobile-nav-links a span {
+        font-family: var(--font-mono);
+        font-size: var(--fs-xs);
+        font-weight: 500;
+        letter-spacing: var(--tracking-mono);
+        color: var(--text-secondary);
+    }
+
+    .mobile-menu-footer {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        opacity: 0;
+        transition: opacity 0.618s var(--ease-out);
+    }
+
+    .mobile-menu-footer > a {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-size: var(--fs-base);
+        white-space: nowrap;
+        color: var(--text-primary);
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    .mobile-menu-socials {
+        display: flex;
+        gap: var(--space-md);
+    }
+
+    .mobile-menu-socials a {
+        font-family: var(--font-mono);
+        font-size: var(--fs-xs);
+        text-transform: uppercase;
+        letter-spacing: var(--tracking-mono);
+        color: var(--text-secondary);
+        text-decoration: none;
+    }
+
+    /* Links slide in one after another when the menu opens */
+    .mobile-menu.open .mobile-nav-links li,
+    .mobile-menu.open .mobile-menu-footer {
+        opacity: 1;
+        translate: 0 0;
+        transition-delay: calc(0.146s + var(--i) * 0.0618s);
+    }
+}
+
+/* Spacing, cards and footer */
+@media (max-width: 768px) {
+    .statement-section {
+        padding: var(--space-xl) 0;
+    }
+
+    .statement-text {
+        font-size: var(--fs-3xl);
+        max-width: none;
+    }
+
+    .proof-section {
+        padding: var(--space-lg) 0;
+    }
+
+    .closing-section {
+        min-height: 38.2svh;
+        padding: var(--space-lg) 0;
+    }
+
+    /* Project tag sits above the title instead of squeezing it */
+    .project-card .card-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: var(--space-xs);
+    }
+
+    .email-link {
+        font-size: var(--fs-xl);
+        overflow-wrap: anywhere;
+    }
+}
+
 /* ============================== REDUCED MOTION ============================== */
 @media (prefers-reduced-motion: reduce) {
     .hero-slab {
@@ -621,5 +825,12 @@
     .closing-line > span {
         translate: 0 0;
         transition: none;
+    }
+
+    .mobile-nav-links li,
+    .mobile-menu-footer {
+        opacity: 1 !important;
+        translate: 0 0 !important;
+        transition: none !important;
     }
 }

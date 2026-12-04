@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefersReducedMotion, scrollToY, useMediaQuery, useScrollProgress } from '../hooks/motion';
 
@@ -79,8 +79,21 @@ const Experience = () => {
     const sectionRef = useRef(null);
     const cardsRef = useRef(null);
     const [active, setActive] = useState(0);
+    const [swipeIndex, setSwipeIndex] = useState(0);
 
-    const onProgress = useCallback((p) => {
+    // Swipe mode: which card is showing, from the strip's scroll position
+    const onSwipe = () => {
+        const el = cardsRef.current;
+        if (!el?.children.length) return;
+        const step = el.children[0].offsetWidth + parseFloat(getComputedStyle(el).columnGap || 0);
+        setSwipeIndex(Math.round(el.scrollLeft / step));
+    };
+    const swipeTo = (i) => {
+        const card = cardsRef.current?.children[i];
+        if (card) cardsRef.current.scrollTo({ left: card.offsetLeft - cardsRef.current.offsetLeft, behavior: 'smooth' });
+    };
+
+    const onProgress = (p) => {
         if (!pinned || !cardsRef.current) return;
         // Half a step of dwell at each end, then one card per golden slice of scroll
         const f = Math.min(N - 1, Math.max(0, p * N - 0.5));
@@ -95,7 +108,7 @@ const Experience = () => {
         });
         setActive(Math.round(f));
         sectionRef.current?.style.setProperty('--xp-progress', p.toFixed(4));
-    }, [pinned]);
+    };
     useScrollProgress(sectionRef, onProgress, 'pin');
 
     // Jump to the scroll position where role i sits centred (inverse of the progress maths above)
@@ -133,9 +146,25 @@ const Experience = () => {
                                 <li className="xp-progress" aria-hidden="true"><span /></li>
                             </ol>
                         )}
-                        <div className="xp-cards" ref={cardsRef}>
+                        <div className="xp-cards" ref={cardsRef} onScroll={pinned ? undefined : onSwipe}>
                             {EXPERIENCES.map((exp, i) => <Card exp={exp} index={i} key={exp.company} />)}
                         </div>
+                        {!pinned && (
+                            <div className="xp-dots" role="tablist" aria-label="Choose a role">
+                                {EXPERIENCES.map((exp, i) => (
+                                    <button
+                                        key={exp.company}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={i === swipeIndex}
+                                        aria-label={exp.company}
+                                        className={i === swipeIndex ? 'active' : ''}
+                                        onClick={() => swipeTo(i)}
+                                    />
+                                ))}
+                                <span>{pad(swipeIndex + 1)} / {pad(N)}</span>
+                            </div>
+                        )}
                     </div>
                 </div>
             </div>

@@ -3,6 +3,15 @@ import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import { scrollToY } from '../hooks/motion';
 
+const MENU = [
+    { label: 'About', href: '#about' },
+    { label: 'Experience', href: '#experience' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Blogs', href: '#blogs' },
+    { label: 'Contact', href: '#contact' },
+    { label: 'Resume', route: '/resume' },
+];
+
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -51,15 +60,24 @@ const Navbar = () => {
                 </div>
 
                 {/* Mobile Menu Overlay */}
-                <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`}>
-                    <ul className="mobile-nav-links">
-                        <li><a href="#about" onClick={closeMenu}>About</a></li>
-                        <li><a href="#experience" onClick={closeMenu}>Experience</a></li>
-                        <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
-                        <li><a href="#blogs" onClick={closeMenu}>Blogs</a></li>
-                        <li><a href="#contact" onClick={closeMenu}>Contact</a></li>
-                        <li><Link to="/resume" onClick={closeMenu}>Resume</Link></li>
-                    </ul>
+                <div className={`mobile-menu ${isMenuOpen ? 'open' : ''}`} aria-hidden={!isMenuOpen}>
+                    <ol className="mobile-nav-links">
+                        {MENU.map(({ label, href, route }, i) => (
+                            <li key={label} style={{ '--i': i }}>
+                                {route
+                                    ? <Link to={route} onClick={closeMenu}><span>{String(i + 1).padStart(2, '0')}</span>{label}</Link>
+                                    : <a href={href} onClick={closeMenu}><span>{String(i + 1).padStart(2, '0')}</span>{label}</a>}
+                            </li>
+                        ))}
+                    </ol>
+                    <div className="mobile-menu-footer" style={{ '--i': MENU.length }}>
+                        <a href="mailto:adityapratapgoswami07@gmail.com">adityapratapgoswami07@gmail.com</a>
+                        <div className="mobile-menu-socials">
+                            <a href="https://www.linkedin.com/in/aditya-pratap-goswami/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="https://github.com/AdityaPratapGoswami" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://x.com/AdityaPgoswami" target="_blank" rel="noopener noreferrer">X</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </nav>
