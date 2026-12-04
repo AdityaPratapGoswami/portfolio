@@ -7,7 +7,9 @@ const EXPERIENCES = [
         date: "Jan '26 – Jul '26",
         company: 'Cityflo',
         role: 'Product Management Intern',
-        metric: { value: '30% → 52%', label: 'trial to ride pack conversion' },
+        hue: 152,
+        // bar: before and after as a share of the track
+        metric: { value: '30% → 52%', label: 'trial to ride pack conversion', from: 0.3, to: 0.52 },
         details: [
             'Launched Bridge Pack to bridge trial → full ridepack: 30%→52% conversion, +15.6% RPU (₹13.4L/mo).',
             'Repackaged promo as Freecash wallet credit: +3.5% RPU (new users), +2.1% 10th-ride conversion (₹8.5L/mo).',
@@ -19,7 +21,8 @@ const EXPERIENCES = [
         date: "Jun '24 – Sep '24",
         company: 'Eshway',
         role: 'Product Management Intern',
-        metric: { value: '40h → 1h', label: 'project setup time' },
+        hue: 268,
+        metric: { value: '40h → 1h', label: 'project setup time', from: 1, to: 0.025 },
         details: [
             'Developed proprietary "Roots" methodology integrating Balanced Scorecard & OKRs.',
             'Reduced project setup time from 40 to 1 hour.',
@@ -30,7 +33,8 @@ const EXPERIENCES = [
         date: "Jul '23 – Sep '23",
         company: 'Paathshala',
         role: 'Full Stack Web Developer Intern',
-        metric: { value: '25%', label: 'faster page loads' },
+        hue: 200,
+        metric: { value: '25%', label: 'faster page loads', from: 1, to: 0.75 },
         details: [
             'Improved page load speed by 25% using MERN Stack.',
             'Reduced API response times by 20%.',
@@ -41,7 +45,8 @@ const EXPERIENCES = [
         date: "Jun '23 – Jul '23",
         company: 'NoQs Digital',
         role: 'Data Analyst Intern',
-        metric: { value: '30%', label: 'gain in operational efficiency' },
+        hue: 330,
+        metric: { value: '30%', label: 'gain in operational efficiency', from: 0.769, to: 1 },
         details: [
             'Honored with "Best Intern Award" by CEO.',
             'Analyzed 100+ investment records with Excel & Power BI.',
@@ -55,21 +60,28 @@ const HOLD = 0.618; // share of each step where the card stays still
 const GLIDE_MS = 236; // time constant of the glide: settles in about a second
 const pad = (n) => String(n).padStart(2, '0');
 
-const Card = ({ exp, index }) => (
-    <article className="xp-card">
-        <div className="xp-card-top">
-            <span className="xp-date">{exp.date}</span>
-            <span className="xp-count">{pad(index + 1)} / {pad(N)}</span>
-        </div>
-        <h3>{exp.company}</h3>
-        <p className="xp-role">{exp.role}</p>
-        <div className="xp-metric">
+const Card = ({ exp, index, active }) => (
+    <article
+        className={`xp-card${active ? ' is-active' : ''}`}
+        style={{ '--hue': exp.hue, '--from': exp.metric.from, '--to': exp.metric.to }}
+    >
+        {/* The headline number leads; the bar moves from before to after when the role comes up */}
+        <div className="xp-hero">
             <strong>{exp.metric.value}</strong>
-            <span>{exp.metric.label}</span>
+            <div className="xp-bar" aria-hidden="true"><span /></div>
+            <span className="xp-hero-label">{exp.metric.label}</span>
         </div>
-        <ul className="xp-details">
-            {exp.details.map((d) => <li key={d}>{d}</li>)}
-        </ul>
+        <div className="xp-body">
+            <div className="xp-card-top">
+                <span className="xp-date">{exp.date}</span>
+                <span className="xp-count">{pad(index + 1)} / {pad(N)}</span>
+            </div>
+            <h3>{exp.company}</h3>
+            <p className="xp-role">{exp.role}</p>
+            <ul className="xp-details">
+                {exp.details.map((d) => <li key={d}>{d}</li>)}
+            </ul>
+        </div>
     </article>
 );
 
@@ -187,7 +199,9 @@ const Experience = () => {
                             </ol>
                         )}
                         <div className="xp-cards" ref={cardsRef} onScroll={pinned ? undefined : onSwipe}>
-                            {EXPERIENCES.map((exp, i) => <Card exp={exp} index={i} key={exp.company} />)}
+                            {EXPERIENCES.map((exp, i) => (
+                                <Card exp={exp} index={i} key={exp.company} active={i === (pinned ? active : swipeIndex)} />
+                            ))}
                         </div>
                         {!pinned && (
                             <div className="xp-dots" role="tablist" aria-label="Choose a role">

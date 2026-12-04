@@ -336,7 +336,90 @@
 
 .xp-card {
     position: relative;
+    isolation: isolate; /* keeps the glow behind this role only */
+    display: grid;
+    grid-template-columns: 1fr 1.618fr;
+    gap: var(--space-lg);
+    align-items: center;
+    align-content: center;
     padding: var(--space-md) 0; /* open layout: no box, text sits on the page */
+}
+
+/* Soft colour aura behind each role: no edges, its own hue per role */
+.xp-card::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -11.09%;
+    top: 50%;
+    width: 61.8%;
+    aspect-ratio: 1;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, hsl(var(--hue) 70% 60% / 0.146), transparent);
+    filter: blur(2.618rem);
+    pointer-events: none;
+}
+
+[data-theme="dark"] .xp-card::before {
+    background: radial-gradient(closest-side, hsl(var(--hue) 70% 55% / 0.236), transparent);
+}
+
+/* Metric as hero */
+.xp-hero strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(2.618rem, 3.82vw, 4.236rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: var(--tracking-title);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.xp-bar {
+    position: relative;
+    height: var(--space-3xs);
+    margin: var(--space-md) 0 var(--space-xs);
+    border-radius: var(--border-radius-pill);
+    background: var(--border-color);
+}
+
+/* The fill starts at "before" and grows or shrinks to "after" */
+.xp-bar span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--from) * 100%);
+    border-radius: inherit;
+    background: hsl(var(--hue) 55% 45%);
+    transition: width 1.618s var(--ease-out) 0.382s;
+}
+
+[data-theme="dark"] .xp-bar span {
+    background: hsl(var(--hue) 70% 65%);
+}
+
+.xp-card.is-active .xp-bar span {
+    width: calc(var(--to) * 100%);
+}
+
+/* A tick marks where it started */
+.xp-bar::after {
+    content: '';
+    position: absolute;
+    left: calc(var(--from) * 100%);
+    top: 50%;
+    width: 1px;
+    height: var(--space-sm);
+    translate: -0.5px -50%;
+    background: var(--text-secondary);
+}
+
+.xp-hero-label {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
 }
 
 .xp-card-top {
@@ -363,30 +446,8 @@
 .xp-role {
     color: var(--text-secondary);
     margin-bottom: var(--space-md);
-}
-
-.xp-metric {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-sm);
-    padding: var(--space-sm) 0;
-    margin-bottom: var(--space-sm);
-    border-top: 1px solid var(--border-color);
+    padding-bottom: var(--space-md);
     border-bottom: 1px solid var(--border-color);
-}
-
-.xp-metric strong {
-    font-family: var(--font-display);
-    font-size: var(--fs-4xl);
-    font-weight: 500;
-    letter-spacing: var(--tracking-title);
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
-}
-
-.xp-metric span {
-    color: var(--text-secondary);
 }
 
 .xp-details {
@@ -415,13 +476,25 @@
     background: var(--text-secondary);
 }
 
-@media (max-width: 768px) {
+/* Narrower screens: the number sits on top, details below */
+@media (max-width: 1099px) {
     .xp-card {
-        padding: var(--space-md) 0;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+        align-content: start;
     }
 
+    .xp-card::before {
+        left: -23.6%;
+        top: 0;
+        width: 100%;
+        translate: 0 -23.6%;
+    }
+}
+
+@media (max-width: 768px) {
     .xp-card h3,
-    .xp-metric strong {
+    .xp-hero strong {
         font-size: var(--fs-3xl);
     }
 }
@@ -616,8 +689,9 @@
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;
         scrollbar-width: none;
-        margin: 0 calc(-1 * var(--space-sm));
-        padding: 0 var(--space-sm);
+        /* vertical room so the strip doesn't clip each role's glow */
+        margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-sm));
+        padding: var(--space-lg) var(--space-sm);
         scroll-padding: 0 var(--space-sm);
         align-items: flex-start; /* each card keeps its own height */
     }
@@ -798,6 +872,11 @@
 
 /* ============================== REDUCED MOTION ============================== */
 @media (prefers-reduced-motion: reduce) {
+    .xp-bar span {
+        transition: none;
+        width: calc(var(--to) * 100%);
+    }
+
     .hero-slab {
         translate: 0 0;
         transition: none;
