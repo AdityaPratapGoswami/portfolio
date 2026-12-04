@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 
 const Navbar = () => {
@@ -32,6 +33,7 @@ const Navbar = () => {
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#blogs">Blogs</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <li><Link to="/resume">Resume</Link></li>
                 </ul>
 
                 <div className="nav-actions">
@@ -55,6 +57,7 @@ const Navbar = () => {
                         <li><a href="#projects" onClick={closeMenu}>Projects</a></li>
                         <li><a href="#blogs" onClick={closeMenu}>Blogs</a></li>
                         <li><a href="#contact" onClick={closeMenu}>Contact</a></li>
+                        <li><Link to="/resume" onClick={closeMenu}>Resume</Link></li>
                     </ul>
                 </div>
             </div>

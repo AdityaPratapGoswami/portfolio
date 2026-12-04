@@ -637,6 +637,37 @@ p {
     margin-bottom: var(--space-md);
 }
 
+/* Section title with a link on the right (Experience -> Full resume) */
+.section-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--space-md);
+}
+
+.section-title-row .section-title {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.section-title-link {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-mono);
+    color: var(--text-secondary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.section-title-link:hover {
+    color: var(--text-primary);
+}
+
 .timeline-road {
     position: relative;
     padding: 0;

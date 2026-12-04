@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { createTimeline } from 'animejs';
+import { Link } from 'react-router-dom';
 import { useScrollTrigger } from '../hooks/useScrollTrigger';
 
 const Experience = () => {
@@ -207,7 +208,10 @@ const Experience = () => {
     return (
         <section id="experience" className="experience-section" ref={sectionRef}>
             <div className="container">
-                <h2 className="section-title">Experience</h2>
+                <div className="section-title-row">
+                    <h2 className="section-title">Experience</h2>
+                    <Link to="/resume" className="section-title-link">Full resume &rarr;</Link>
+                </div>
                 <div className="timeline-road curved-road">
                     {/* SVG Curved Road - Desktop Only */}
                     <svg
