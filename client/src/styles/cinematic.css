@@ -336,11 +336,7 @@
 
 .xp-card {
     position: relative;
-    overflow: hidden;
-    padding: var(--space-md) var(--space-ml);
-    border-radius: var(--border-radius);
-    border: 1px solid var(--border-color);
-    background: var(--bg-card);
+    padding: var(--space-md) 0; /* open layout: no box, text sits on the page */
 }
 
 .xp-card-top {
@@ -421,7 +417,7 @@
 
 @media (max-width: 768px) {
     .xp-card {
-        padding: var(--space-md);
+        padding: var(--space-md) 0;
     }
 
     .xp-card h3,
@@ -615,7 +611,7 @@
 @media (max-width: 899px) {
     .xp--static .xp-cards {
         display: flex;
-        gap: var(--space-sm);
+        gap: var(--space-ml); /* without card edges, space separates the roles */
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         overscroll-behavior-x: contain;

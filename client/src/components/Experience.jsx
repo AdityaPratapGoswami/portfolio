@@ -104,7 +104,7 @@ const Experience = () => {
             card.style.transform = a < 0.001
                 ? 'none'
                 : `translateY(${d * 38.2}%) rotateX(${-d * 14.6}deg) scale(${1 - Math.min(a, 1) * 0.0618})`;
-            card.style.opacity = Math.max(0, 1 - a * 1.618).toFixed(3);
+            card.style.opacity = Math.max(0, 1 - a * 2.618).toFixed(3); // gone by a = 0.382, so two roles never overlap
             card.style.zIndex = String(N - Math.round(a));
             card.style.pointerEvents = a < 0.5 ? 'auto' : 'none';
         });
