@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { prefersReducedMotion, scrollToY, useMediaQuery, useScrollProgress } from '../hooks/motion';
 
@@ -52,6 +52,7 @@ const EXPERIENCES = [
 
 const N = EXPERIENCES.length;
 const HOLD = 0.618; // share of each step where the card stays still
+const GLIDE_MS = 236; // time constant of the glide: settles in about a second
 const pad = (n) => String(n).padStart(2, '0');
 
 const Card = ({ exp, index }) => (
@@ -94,15 +95,9 @@ const Experience = () => {
         if (card) cardsRef.current.scrollTo({ left: card.offsetLeft - cardsRef.current.offsetLeft, behavior: 'smooth' });
     };
 
-    const onProgress = (p) => {
-        if (!pinned || !cardsRef.current) return;
-        // Half a step of dwell at each end. Within each step the card holds still for
-        // 61.8% of the scroll and only moves in the middle 38.2%, eased.
-        const raw = Math.min(N - 1, Math.max(0, p * N - 0.5));
-        const k = Math.floor(raw);
-        const t = Math.min(1, Math.max(0, (raw - k - HOLD / 2) / (1 - HOLD)));
-        const f = k + t * t * (3 - 2 * t);
-        cardsRef.current.querySelectorAll('.xp-card').forEach((card, i) => {
+    // Draw the cards at position f (0 = first role, N-1 = last)
+    const render = (f) => {
+        cardsRef.current?.querySelectorAll('.xp-card').forEach((card, i) => {
             const d = i - f;
             const a = Math.abs(d);
             // A settled card drops its transform so the text renders sharp, not as a bitmap
@@ -114,6 +109,44 @@ const Experience = () => {
             card.style.pointerEvents = a < 0.5 ? 'auto' : 'none';
         });
         setActive(Math.round(f));
+    };
+
+    // The cards glide toward where the scroll says they should be, so a fast flick
+    // still plays out calmly instead of snapping
+    const glide = useRef({ f: 0, target: 0, raf: 0, last: 0, drawn: false });
+    const step = (now) => {
+        const g = glide.current;
+        const dt = Math.min(64, now - (g.last || now));
+        g.last = now;
+        g.f += (g.target - g.f) * (1 - Math.exp(-dt / GLIDE_MS));
+        if (Math.abs(g.target - g.f) < 0.004) { // snap the invisible tail so text turns sharp sooner
+            g.f = g.target;
+            g.raf = 0;
+            g.last = 0;
+        } else {
+            g.raf = requestAnimationFrame(step);
+        }
+        render(g.f);
+    };
+    useEffect(() => () => cancelAnimationFrame(glide.current.raf), []);
+
+    const onProgress = (p) => {
+        if (!pinned || !cardsRef.current) return;
+        // Half a step of dwell at each end. Within each step the card holds still for
+        // 61.8% of the scroll and only moves in the middle 38.2%, eased.
+        const raw = Math.min(N - 1, Math.max(0, p * N - 0.5));
+        const k = Math.floor(raw);
+        const t = Math.min(1, Math.max(0, (raw - k - HOLD / 2) / (1 - HOLD)));
+        const g = glide.current;
+        g.target = k + t * t * (3 - 2 * t);
+        if (!g.drawn) {
+            // First call: place the cards at once, no glide from the top
+            g.drawn = true;
+            g.f = g.target;
+            render(g.f);
+        } else if (!g.raf) {
+            g.raf = requestAnimationFrame(step);
+        }
         sectionRef.current?.style.setProperty('--xp-progress', p.toFixed(4));
     };
     useScrollProgress(sectionRef, onProgress, 'pin');
