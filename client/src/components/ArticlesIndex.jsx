@@ -6,7 +6,7 @@ import '../styles/ArticlePage.css';
 
 const ArticlesIndex = () => {
     useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.title = 'Writing | Aditya Pratap Goswami';
     }, []);

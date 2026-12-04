@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
+import { scrollToY } from '../hooks/motion';
 
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -18,7 +19,7 @@ const Navbar = () => {
         e.preventDefault();
         closeMenu();
         window.history.replaceState(null, '', window.location.pathname);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToY(0);
     };
 
     return (

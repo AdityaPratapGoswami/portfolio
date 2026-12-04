@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
 import { RESUME_PDF, profile, highlights, sections } from '../data/resume';
+import CountUp from './CountUp';
+import { glowLeave, glowMove, useSmoothScroll } from '../hooks/motion';
+import '../styles/cinematic.css';
 import '../styles/ResumePage.css';
 
 // Turns "**bold** text" into <strong>bold</strong> text
@@ -41,9 +44,25 @@ const Entry = ({ org, role, dates, note, award, groups, bullets }) => (
 
 const ResumePage = () => {
     const [active, setActive] = useState(sections[0].id);
+    useSmoothScroll(); // index links glide; .resume-section scroll-margin keeps headings below the navbar
+
+    // Each role rises into place once as it enters the viewport
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (items) => items.forEach((it) => {
+                if (it.isIntersecting) {
+                    it.target.classList.add('in-view');
+                    observer.unobserve(it.target);
+                }
+            }),
+            { rootMargin: '0px 0px -14.6% 0px' }
+        );
+        document.querySelectorAll('.resume-entry').forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
 
     useEffect(() => {
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.title = 'Resume | Aditya Pratap Goswami';
     }, []);
@@ -86,8 +105,8 @@ const ResumePage = () => {
 
                 <dl className="resume-highlights">
                     {highlights.map(({ value, label, source }) => (
-                        <div key={label}>
-                            <dt>{value}</dt>
+                        <div key={label} className="glow-card" onPointerMove={glowMove} onPointerLeave={glowLeave}>
+                            <dt><CountUp value={value} run /></dt>
                             <dd>{label}<span>{source}</span></dd>
                         </div>
                     ))}

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { animate } from 'animejs';
+import { glowMove } from '../hooks/motion';
 import { useScrollTrigger } from '../hooks/useScrollTrigger';
 
 // Animation timing constants
@@ -140,8 +141,23 @@ const About = () => {
                 <div className="bento-grid">
                     {/* About Card */}
                     <div className="bento-card about-card">
+                        <div
+                            className="profile-card"
+                            onPointerMove={(e) => {
+                                glowMove(e);
+                                e.currentTarget.style.setProperty('--x', e.currentTarget.style.getPropertyValue('--mx'));
+                                e.currentTarget.style.setProperty('--y', e.currentTarget.style.getPropertyValue('--my'));
+                            }}
+                        >
+                            <div className="profile-image-wrapper">
+                                <div className="glow-overlay"></div>
+                                <img src="/assets/images/profile_v2.png" alt="Aditya Pratap Goswami" className="profile-image" />
+                            </div>
+                        </div>
+                        <div className="about-copy">
                         <h2>About Me</h2>
                         <p>I'm someone who loves solving real user needs by understanding the psychology behind their choices. I started my journey through internships in web development and data analysis, where I learned how technology works from the inside and how data reveals user behaviour. That foundation naturally led me to product management, where after an internship I discovered how much I enjoy shaping products end-to-end. I'm thoughtful, collaborative, and motivated by building things that genuinely help people.</p>
+                        </div>
                     </div>
 
                     {/* Education Card */}
@@ -149,7 +165,7 @@ const About = () => {
                         <h3>Education</h3>
                         <div className="edu-item">
                             <p>B.Tech, Aerospace Engineering</p>
-                            <span className="year">2025 </span>
+                            <span className="year">2026 </span>
                             <strong>IIT Bombay</strong>
                         </div>
                         <div className="edu-item">

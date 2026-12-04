@@ -1,17 +1,23 @@
 import { useEffect } from 'react';
 import Navbar from './Navbar';
 import Hero from './Hero';
+import Statement from './Statement';
 import About from './About';
 import Experience from './Experience';
+import Proof from './Proof';
 import Projects from './Projects';
 import Blogs from './Blogs';
+import Closing from './Closing';
 import Footer from './Footer';
 import BackgroundCanvas from './BackgroundCanvas';
 import ScrollToTop from './ScrollToTop';
 import { LoadingProvider, useLoading } from '../context/LoadingContext';
+import { useSmoothScroll } from '../hooks/motion';
+import '../styles/cinematic.css';
 
 const HomeContent = () => {
     const { isLoading, setLoadingComplete } = useLoading();
+    useSmoothScroll();
 
     useEffect(() => {
         document.title = "Aditya";
@@ -28,10 +34,13 @@ const HomeContent = () => {
             <div className={`content-wrapper ${isLoading ? 'loading-blur' : ''}`}>
                 <main id="main-content">
                     <Hero />
+                    <Statement />
                     <About />
                     <Experience />
+                    <Proof />
                     <Projects />
                     <Blogs />
+                    <Closing />
                     <Footer />
                 </main>
             </div>

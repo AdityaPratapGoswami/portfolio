@@ -69,22 +69,19 @@
     gap: var(--space-sm);
 }
 
-/* Headline numbers */
+/* Headline numbers: separate glowing tiles (glow-card lives in cinematic.css) */
 .resume-highlights {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-sm);
     margin: var(--space-lg) 0 0;
-    border-top: 1px solid var(--text-primary);
 }
 
 .resume-highlights > div {
-    padding: var(--space-md) var(--space-md) var(--space-md) 0;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.resume-highlights > div + div {
-    padding-left: var(--space-md);
-    border-left: 1px solid var(--border-color);
+    padding: var(--space-md);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
 }
 
 .resume-highlights dt {
@@ -279,6 +276,26 @@
     font-size: var(--fs-2xl);
 }
 
+/* Roles rise in once as they scroll into view */
+.resume-entry {
+    opacity: 0;
+    translate: 0 2.618rem;
+    transition: opacity 0.618s var(--ease-out, ease-out), translate 0.618s var(--ease-out, ease-out);
+}
+
+.resume-entry.in-view {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resume-entry {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
     .resume-layout {
@@ -293,10 +310,6 @@
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .resume-highlights > div:nth-child(odd) {
-        padding-left: 0;
-        border-left: none;
-    }
 }
 
 @media (max-width: 768px) {
@@ -343,5 +356,7 @@
 
     .resume-entry {
         break-inside: avoid;
+        opacity: 1;
+        translate: 0 0;
     }
 }

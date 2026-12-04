@@ -1,5 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLoading } from '../context/LoadingContext';
+import { useScrollProgress } from '../hooks/motion';
+
+// Slab widths and heights step down by the golden ratio from the centre outwards
+const SLABS = [0, 1, 2, 3, 4];
 
 const ROLES = ["Product Manager", "Full Stack Developer", "Data Analyst"];
 
@@ -13,7 +17,13 @@ const Hero = () => {
     const { isLoading } = useLoading();
 
     const typeSpeedRef = useRef(100);
-    const profileCardRef = useRef(null);
+    const heroRef = useRef(null);
+
+    // Slabs part as the hero scrolls away (--hp: 0 at rest, 1 when gone)
+    const setHeroProgress = useCallback((p) => {
+        heroRef.current?.style.setProperty('--hp', p.toFixed(4));
+    }, []);
+    useScrollProgress(heroRef, setHeroProgress, 'leave');
 
     // Start typewriter once loading is done
     useEffect(() => {
@@ -53,45 +63,24 @@ const Hero = () => {
         return () => clearTimeout(timer);
     }, [charIndex, isDeleting, roleIndex, animationsComplete]);
 
-    // Profile card glow effect
-    useEffect(() => {
-        const card = profileCardRef.current;
-        if (!card) return;
-
-        const handleMouseMove = (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const xPercent = (x / rect.width) * 100;
-            const yPercent = (y / rect.height) * 100;
-
-            card.style.setProperty('--x', `${xPercent}%`);
-            card.style.setProperty('--y', `${yPercent}%`);
-        };
-
-        card.addEventListener('mousemove', handleMouseMove);
-        return () => card.removeEventListener('mousemove', handleMouseMove);
-    }, []);
-
     return (
-        <section id="hero" className="hero-section">
-            <div className="container grid-layout">
-                <div className="hero-text">
+        <section id="hero" className={`hero-section ${isLoading ? '' : 'hero-ready'}`} ref={heroRef}>
+            <div className="hero-stage" aria-hidden="true">
+                {['left', 'right'].map((side) => (
+                    <div className={`hero-slabs hero-slabs--${side}`} key={side}>
+                        {SLABS.map((i) => <span className="hero-slab" style={{ '--i': i }} key={i} />)}
+                    </div>
+                ))}
+                <div className="hero-floor" />
+            </div>
+            <div className="container">
+                <div className="hero-text hero-centered">
                     <p className="overline cycling-typewriter">{text}<span className="cursor">|</span></p>
                     <h1>Aditya <span className="wonk-italic">Pratap</span><br />Goswami</h1>
                     <p className="tagline">I turn vision into execution.</p>
                     <div className="hero-actions">
                         <a href="#contact" className="btn btn-primary">Get in Touch</a>
                         <a href="#experience" className="btn btn-secondary">View Work</a>
-                    </div>
-                </div>
-                <div className="hero-visual">
-                    <div className="profile-card" ref={profileCardRef}>
-                        <div className="profile-image-wrapper">
-                            <div className="glow-overlay"></div>
-                            <img src="/assets/images/profile_v2.png" alt="Aditya Pratap Goswami" className="profile-image" />
-                        </div>
                     </div>
                 </div>
             </div>

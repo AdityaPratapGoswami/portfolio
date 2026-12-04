@@ -25,13 +25,13 @@
   </style>
   <script>
     (function () {
+      // Dark-first: open in dark unless the visitor picked light with the toggle
       const currentTheme = localStorage.getItem('theme');
-      const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
 
       // Add preload class to disable transitions
       document.documentElement.classList.add('preload');
 
-      if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+      if (currentTheme !== 'light') {
         document.documentElement.setAttribute('data-theme', 'dark');
       } else {
         document.documentElement.setAttribute('data-theme', 'light');

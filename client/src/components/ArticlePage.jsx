@@ -18,7 +18,7 @@ const ArticlePage = () => {
 
     useEffect(() => {
         // Initialize theme from localStorage
-        const savedTheme = localStorage.getItem('theme') || 'light';
+        const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
         if (article) document.title = article.title;
     }, [article]);

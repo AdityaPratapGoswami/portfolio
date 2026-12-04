@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { scrollToY } from '../hooks/motion';
 
 const ScrollToTop = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -12,10 +13,7 @@ const ScrollToTop = () => {
     };
 
     const scrollToTop = () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        scrollToY(0);
     };
 
     useEffect(() => {
