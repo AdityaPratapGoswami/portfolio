@@ -1,8 +1,24 @@
+import AbsoluteFreedomIsMeaningless from './AbsoluteFreedomIsMeaningless';
 import FightAboutTheDosa from './FightAboutTheDosa';
 import EmotionalIntelligence from './EmotionalIntelligence';
 
 // Newest first. The Blogs section and the /article/:slug route both read from this list.
 const articles = [
+    {
+        slug: 'absolute-freedom-is-meaningless',
+        title: 'Absolute Freedom Is Meaningless',
+        date: 'Dec 5, 2026',
+        readTime: '6 min read',
+        excerpt: 'A cut kite is the freest thing in the Sankranti sky, for about two seconds. Why the string is what keeps it up, and why discipline is the price of freedom.',
+        toc: [
+            { id: 'the-string', label: 'The String' },
+            { id: 'freedom', label: 'Freedom' },
+            { id: 'discipline-is-freedom', label: 'Discipline Is Freedom' },
+            { id: 'chop-wood-carry-water', label: 'Chop Wood, Carry Water' },
+            { id: 'back-to-the-roof', label: 'Back to the Roof' },
+        ],
+        Body: AbsoluteFreedomIsMeaningless,
+    },
     {
         slug: 'the-fight-about-the-dosa',
         title: 'The Fight About the Dosa',

@@ -268,6 +268,31 @@
     margin-right: var(--space-2xs);
 }
 
+/* Pull quote, e.g. a saying the article keeps returning to */
+.article-content .article-quote {
+    margin: var(--space-lg) 0;
+    padding-left: var(--space-md);
+    border-left: 2px solid var(--text-primary);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-3xl);
+    line-height: 1.382;
+    color: var(--text-primary);
+}
+
+/* Links to other articles */
+.article-content p a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.236em;
+    transition: opacity 0.382s;
+}
+
+.article-content p a:hover {
+    opacity: 0.618;
+}
+
 /* Desktop/Mobile Visibility Utilities */
 .desktop-only {
     display: block;
