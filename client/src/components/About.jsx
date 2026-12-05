@@ -165,7 +165,7 @@ const About = () => {
                         <h3>Education</h3>
                         <div className="edu-item">
                             <p>B.Tech, Aerospace Engineering</p>
-                            <span className="year">2026 </span>
+                            <span className="year">2027 </span>
                             <strong>IIT Bombay</strong>
                         </div>
                         <div className="edu-item">

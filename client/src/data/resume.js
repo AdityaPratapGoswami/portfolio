@@ -7,7 +7,7 @@ export const profile = {
     name: 'Aditya Pratap Goswami',
     degree: 'B.Tech, Aerospace Engineering',
     school: 'Indian Institute of Technology Bombay',
-    year: '2026',
+    year: '2027',
     email: 'adityapratapgoswami07@gmail.com',
     website: 'apgoswami.in',
 };
