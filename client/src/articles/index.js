@@ -1,9 +1,27 @@
+import IdeasAreEasy from './IdeasAreEasy';
 import AbsoluteFreedomIsMeaningless from './AbsoluteFreedomIsMeaningless';
 import FightAboutTheDosa from './FightAboutTheDosa';
 import EmotionalIntelligence from './EmotionalIntelligence';
 
 // Newest first. The Blogs section and the /article/:slug route both read from this list.
 const articles = [
+    {
+        slug: 'ideas-are-easy',
+        title: 'Ideas Are Easy',
+        date: 'Dec 9, 2026',
+        readTime: '7 min read',
+        excerpt: 'Webvan had the ten-minute grocery idea in 1999 and went bankrupt. Why ideas are free, why execution is mostly subtraction, and why it never stays won.',
+        toc: [
+            { id: 'ideas', label: 'Ideas' },
+            { id: 'execution', label: 'Execution' },
+            { id: 'the-part-nobody-tells-you', label: 'The Part Nobody Tells You' },
+            { id: 'urgency-handle-with-care', label: 'Urgency (Handle With Care)' },
+            { id: 'execution-doesnt-last', label: "Execution Doesn't Last" },
+            { id: 'my-own-small-proof', label: 'My Own Small Proof' },
+            { id: 'back-to-webvan', label: 'Back to Webvan' },
+        ],
+        Body: IdeasAreEasy,
+    },
     {
         slug: 'absolute-freedom-is-meaningless',
         title: 'Absolute Freedom Is Meaningless',

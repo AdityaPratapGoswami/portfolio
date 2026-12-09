@@ -135,7 +135,8 @@
     font-weight: 600;
 }
 
-.article-content ul {
+.article-content ul,
+.article-content ol {
     margin-bottom: var(--space-md);
     padding-left: var(--space-md);
 }
