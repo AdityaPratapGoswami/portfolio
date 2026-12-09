@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import Home from './components/Home';
 import ArticlePage from './components/ArticlePage';
 import ArticlesIndex from './components/ArticlesIndex';
@@ -10,6 +10,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/article" element={<ArticlesIndex />} />
+      <Route path="/articles" element={<Navigate to="/article" replace />} />
       <Route path="/article/:slug" element={<ArticlePage />} />
       <Route path="/resume" element={<ResumePage />} />
       <Route path="/project/okr-task-tracker" element={<TaskTrackerPage />} />

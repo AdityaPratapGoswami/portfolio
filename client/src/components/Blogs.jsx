@@ -2,13 +2,17 @@ import { Link } from 'react-router-dom';
 import articles from '../articles';
 import { glowLeave, glowMove } from '../hooks/motion';
 
+// The three newest; the rest live on /article
 const Blogs = () => {
     return (
         <section id="blogs" className="blogs-section">
             <div className="container">
-                <h2 className="section-title">Latest Writing</h2>
+                <div className="section-title-row">
+                    <h2 className="section-title">Latest Writing</h2>
+                    <Link to="/article" className="section-title-link">Read more articles &rarr;</Link>
+                </div>
                 <div className="blogs-grid">
-                    {articles.map(({ slug, title, date, excerpt }) => (
+                    {articles.slice(0, 3).map(({ slug, title, date, excerpt }) => (
                         <article className="blog-card glow-card" key={slug} onPointerMove={glowMove} onPointerLeave={glowLeave}>
                             <span className="blog-date">{date}</span>
                             <h3>{title}</h3>
