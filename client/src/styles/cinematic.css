@@ -218,285 +218,329 @@
     transition: opacity 0.382s linear;
 }
 
-/* ============================== PINNED EXPERIENCE ============================== */
-.xp--pinned {
-    padding: 0;
+/* ============================== EXPERIENCE ============================== */
+/* Static layout: featured latest role, then a ledger of earlier roles.
+   Values follow the design mockup exactly. Colours are scoped to this section:
+   dark uses the mockup palette, light uses matching site greys. */
+.xp {
+    --xp-card: #FFFFFF;
+    --xp-line: #E5E7EB;
+    --xp-text: #111827;
+    --xp-text-2: #374151;
+    --xp-muted: #6B7280;
+    --xp-label: #6B7280;
+    --xp-accent: #15803D;
+    color: var(--xp-text);
+    font-family: var(--font-body);
+    line-height: normal;
+    letter-spacing: normal;
+    padding: 112px 0;
 }
 
-.xp--pinned .xp-sticky {
-    position: sticky;
-    top: 0;
-    height: 100vh;
+[data-theme="dark"] .xp {
+    --xp-card: #0b0b0b;
+    --xp-line: #262626;
+    --xp-text: #f4f4f2;
+    --xp-text-2: #c9c9c6;
+    --xp-muted: #a1a1a1;
+    --xp-label: #8b8b8b;
+    --xp-accent: #6ee7a8;
+}
+
+/* Undo the site-wide heading styles so the type matches the mockup */
+.xp h2,
+.xp h3 {
+    color: inherit;
+    letter-spacing: normal;
+    font-variation-settings: normal;
+}
+
+.xp-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    box-sizing: border-box;
     display: flex;
-    align-items: center;
-    padding-top: var(--space-lg); /* clear the fixed navbar */
+    flex-direction: column;
+    gap: 56px;
 }
 
-.xp--pinned .xp-sticky > .container {
-    width: 100%;
+/* Header */
+.xp-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--xp-line);
 }
 
-.xp--pinned .xp-cards {
-    clip-path: inset(-1px -100vw -100vh -100vw); /* swapped-out cards never cover the heading */
-}
-
-.xp-stage {
-    display: grid;
-    grid-template-columns: 1fr 2.618fr; /* 1 : phi^2 */
-    gap: var(--space-lg);
-    align-items: center;
-    margin-top: var(--space-md);
-}
-
-.xp--static .xp-stage {
-    grid-template-columns: 1fr;
-}
-
-/* Index of roles on the left */
-.xp-index {
-    list-style: none;
+.xp .xp-title {
     margin: 0;
-    padding: 0;
-}
-
-.xp-index li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-sm);
-    padding: var(--space-xs) 0;
     font-family: var(--font-display);
-    font-size: var(--fs-xl);
-    color: var(--text-secondary);
-    opacity: 0.618;
-    transition: opacity 0.382s var(--ease-out), color 0.382s var(--ease-out), transform 0.382s var(--ease-out);
-}
-
-.xp-index button {
-    all: unset;
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-sm);
-    cursor: pointer;
-}
-
-.xp-index button:hover {
-    color: var(--text-primary);
-}
-
-.xp-index button:focus-visible {
-    outline: 1px solid var(--text-primary);
-    outline-offset: var(--space-2xs);
-}
-
-.xp-index li span {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-mono);
-}
-
-.xp-index li.active {
-    color: var(--text-primary);
-    opacity: 1;
-    transform: translateX(var(--space-xs));
-}
-
-.xp-index .xp-progress {
-    display: block;
-    height: 1px;
-    padding: 0;
-    margin-top: var(--space-md);
-    background: var(--border-color);
-    opacity: 1;
-}
-
-.xp-index .xp-progress span {
-    display: block;
-    height: 100%;
-    width: calc(var(--xp-progress, 0) * 100%);
-    background: var(--text-primary);
-}
-
-/* Cards */
-.xp--pinned .xp-cards {
-    position: relative;
-    height: min(calc(100vh - 11.09rem), 38rem); /* viewport minus navbar and title */
-    perspective: 1618px;
-}
-
-.xp--pinned .xp-card {
-    position: absolute;
-    inset: 0;
-    transform-origin: 50% 50%;
-}
-
-.xp--static .xp-cards {
-    display: grid;
-    gap: var(--space-md);
-}
-
-.xp-card {
-    position: relative;
-    isolation: isolate; /* keeps the glow behind this role only */
-    display: grid;
-    grid-template-columns: 1fr 1.618fr;
-    gap: var(--space-lg);
-    align-items: center;
-    align-content: center;
-    padding: var(--space-md) 0; /* open layout: no box, text sits on the page */
-}
-
-/* Soft colour aura behind each role: no edges, its own hue per role */
-.xp-card::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    left: -11.09%;
-    top: 50%;
-    width: 61.8%;
-    aspect-ratio: 1;
-    translate: 0 -50%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, hsl(var(--hue) 70% 60% / 0.146), transparent);
-    filter: blur(2.618rem);
-    pointer-events: none;
-}
-
-[data-theme="dark"] .xp-card::before {
-    background: radial-gradient(closest-side, hsl(var(--hue) 70% 55% / 0.236), transparent);
-}
-
-/* Metric as hero */
-.xp-hero strong {
-    display: block;
-    font-family: var(--font-display);
-    font-size: clamp(2.618rem, 3.82vw, 4.236rem);
-    font-weight: 500;
+    font-weight: 400;
+    font-size: clamp(56px, 8vw, 96px);
     line-height: 1;
-    letter-spacing: var(--tracking-title);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-    color: var(--text-primary);
+    letter-spacing: -0.03em;
 }
 
+.xp-resume {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--xp-muted);
+    padding: 12px 0;
+    transition: color 0.2s;
+}
+
+.xp-resume:hover {
+    color: var(--xp-text);
+}
+
+/* Shared bits */
+.xp-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--xp-label);
+}
+
+.xp-num {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.1;
+    font-variant-numeric: lining-nums;
+}
+
+/* Before -> after bar: a tick marks the start, the fill slides to the end
+   once its block scrolls into view */
 .xp-bar {
     position: relative;
-    height: var(--space-3xs);
-    margin: var(--space-md) 0 var(--space-xs);
-    border-radius: var(--border-radius-pill);
-    background: var(--border-color);
+    height: 4px;
+    border-radius: 999px;
+    background: var(--xp-line);
 }
 
-/* The fill starts at "before" and grows or shrinks to "after" */
 .xp-bar span {
     position: absolute;
     inset: 0 auto 0 0;
     width: calc(var(--from) * 100%);
     border-radius: inherit;
     background: hsl(var(--hue) 55% 45%);
-    transition: width 1.618s var(--ease-out) 0.382s;
+    transition: width 1.618s var(--ease-out) calc(0.382s + var(--delay, 0ms));
+}
+
+.in-view .xp-bar span {
+    width: calc(var(--to) * 100%);
 }
 
 [data-theme="dark"] .xp-bar span {
     background: hsl(var(--hue) 70% 65%);
 }
 
-.xp-card.is-active .xp-bar span {
-    width: calc(var(--to) * 100%);
-}
-
-/* A tick marks where it started */
 .xp-bar::after {
     content: '';
     position: absolute;
     left: calc(var(--from) * 100%);
     top: 50%;
     width: 1px;
-    height: var(--space-sm);
+    height: 12px;
     translate: -0.5px -50%;
-    background: var(--text-secondary);
+    background: var(--xp-label);
 }
 
-.xp-hero-label {
-    display: block;
-    font-size: var(--fs-sm);
-    color: var(--text-secondary);
+.xp-row-metric .xp-bar {
+    margin: 8px 0 6px;
 }
 
-.xp-card-top {
+@media (prefers-reduced-motion: reduce) {
+    .xp-bar span {
+        transition: none;
+        width: calc(var(--to) * 100%);
+    }
+}
+
+/* Featured card (latest role) */
+.xp-feature {
+    background: var(--xp-card);
+    border: 1px solid var(--xp-line);
+    border-radius: 20px;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.xp-feature-top {
     display: flex;
     justify-content: space-between;
-    margin-bottom: var(--space-sm);
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
 }
 
-.xp-date,
-.xp-count {
+.xp-feature-id {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.xp-feature-date {
     font-family: var(--font-mono);
-    font-size: var(--fs-xs);
+    font-size: 13px;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    letter-spacing: var(--tracking-mono);
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
+    color: var(--xp-accent);
 }
 
-.xp-card h3 {
-    font-size: var(--fs-4xl);
-    margin-bottom: var(--space-3xs);
-}
-
-.xp-role {
-    color: var(--text-secondary);
-    margin-bottom: var(--space-md);
-    padding-bottom: var(--space-md);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.xp-details {
-    list-style: none;
+.xp .xp-feature-name {
     margin: 0;
-    padding: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
-.xp-details li {
-    position: relative;
-    padding-left: var(--space-sm);
-    color: var(--text-secondary);
+.xp-feature-role {
+    margin: 0;
+    font-size: 18px;
+    color: var(--xp-muted);
 }
 
-.xp-details li + li {
-    margin-top: var(--space-2xs);
+.xp-feature-blurb {
+    margin: 0;
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--xp-label);
 }
 
-.xp-details li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.786em;
-    width: var(--space-2xs);
-    height: 1px;
-    background: var(--text-secondary);
+.xp-strip {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    border-top: 1px solid var(--xp-line);
 }
 
-/* Narrower screens: the number sits on top, details below */
-@media (max-width: 1099px) {
-    .xp-card {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-        align-content: start;
-    }
-
-    .xp-card::before {
-        left: -23.6%;
-        top: 0;
-        width: 100%;
-        translate: 0 -23.6%;
-    }
+.xp-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 24px 0;
 }
 
-@media (max-width: 768px) {
-    .xp-card h3,
-    .xp-hero strong {
-        font-size: var(--fs-3xl);
-    }
+.xp-stat:first-child { padding-left: 0; }
+.xp-stat:last-child { padding-right: 0; }
+.xp-stat + .xp-stat { border-left: 1px solid var(--xp-line); }
+.xp-stat .xp-num { font-size: 40px; }
+.xp-stat--lead .xp-num { color: var(--xp-accent); }
+
+.xp-stat p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--xp-text-2);
+}
+
+/* Ledger (earlier roles) */
+.xp-ledger {
+    display: flex;
+    flex-direction: column;
+}
+
+.xp-ledger > .xp-label {
+    letter-spacing: 0.16em;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--xp-line);
+}
+
+.xp-row {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) 200px minmax(0, 1.5fr);
+    gap: 24px 32px;
+    align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--xp-line);
+}
+
+.xp-row-date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--xp-label);
+    padding-top: 8px;
+}
+
+.xp-row-id {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.xp .xp-row-name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.xp-row-role {
+    margin: 0;
+    font-size: 15px;
+    color: var(--xp-muted);
+}
+
+.xp-row-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.xp-row-metric .xp-num {
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.xp-row-metric span {
+    font-size: 14px;
+    color: var(--xp-label);
+}
+
+.xp-row ul {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--xp-text-2);
+}
+
+@media (max-width: 960px) {
+    .xp-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xp-stat { padding: 24px 20px 24px; }
+    .xp-stat:nth-child(odd) { padding-left: 0; border-left: 0; }
+    .xp-stat:nth-child(even) { padding-right: 0; }
+    .xp-stat:nth-child(n+3) { border-top: 1px solid var(--xp-line); }
+    .xp-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 600px) {
+    .xp { padding: 80px 0; }
+    .xp-wrap { padding: 0 20px; gap: 40px; }
+    .xp-feature { padding: 28px; }
+    .xp .xp-feature-name { font-size: 44px; }
+    .xp-strip { grid-template-columns: minmax(0, 1fr); }
+    .xp-stat { padding: 24px 0 !important; border-left: 0 !important; }
+    .xp-stat + .xp-stat { border-top: 1px solid var(--xp-line); }
+    .xp-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .xp-row-date { padding-top: 0; }
 }
 
 /* ============================== PROOF NUMBERS ============================== */
@@ -632,6 +676,16 @@
     opacity: 0.618;
 }
 
+/* The Cityflo card is too big for the light pool: it turns into a glare */
+.xp-feature.glow-card::before {
+    content: none;
+}
+
+/* Experience rows: same light and sheen, but no tilt across a full-width row */
+.xp-row.glow-card {
+    transform: none;
+}
+
 /* Arrow that slides on hover */
 .read-more .arrow {
     display: inline-block;
@@ -680,84 +734,6 @@
 }
 
 /* ============================== PHONES ============================== */
-/* Experience: swipe one card at a time */
-@media (max-width: 899px) {
-    .xp--static .xp-cards {
-        display: flex;
-        gap: var(--space-ml); /* without card edges, space separates the roles */
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        overscroll-behavior-x: contain;
-        scrollbar-width: none;
-        /* vertical room so the strip doesn't clip each role's glow */
-        margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-sm));
-        padding: var(--space-lg) var(--space-sm);
-        scroll-padding: 0 var(--space-sm);
-        align-items: flex-start; /* each card keeps its own height */
-    }
-
-    .xp--static .xp-stage {
-        gap: 0;
-    }
-
-    .xp--static .xp-cards::-webkit-scrollbar {
-        display: none;
-    }
-
-    .xp--static .xp-card {
-        flex: 0 0 85.4%; /* the next card peeks in at the edge */
-        scroll-snap-align: start;
-    }
-
-    .xp--static .xp-count {
-        display: none; /* the counter above the strip already says it */
-    }
-
-    .experience-section .section-title-row {
-        flex-wrap: wrap;
-    }
-}
-
-.xp-dots {
-    order: -1; /* sits above the strip, so it never drifts with card height */
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    margin-bottom: var(--space-md);
-}
-
-.xp-dots button {
-    width: var(--space-xs);
-    height: var(--space-xs);
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: var(--border-color);
-    cursor: pointer;
-    transition: width 0.382s var(--ease-out), background 0.382s var(--ease-out);
-}
-
-.xp-dots button.active {
-    width: var(--space-md);
-    border-radius: var(--border-radius-pill);
-    background: var(--text-primary);
-}
-
-.xp-dots span {
-    margin-left: var(--space-xs);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: var(--tracking-mono);
-    color: var(--text-secondary);
-    font-variant-numeric: tabular-nums;
-}
-
-@media (min-width: 900px) {
-    .xp--static .xp-dots {
-        display: none;
-    }
-}
-
 /* Editorial phone menu */
 @media (max-width: 768px) {
     .mobile-menu {
@@ -872,10 +848,6 @@
 
 /* ============================== REDUCED MOTION ============================== */
 @media (prefers-reduced-motion: reduce) {
-    .xp-bar span {
-        transition: none;
-        width: calc(var(--to) * 100%);
-    }
 
     .hero-slab {
         translate: 0 0;
