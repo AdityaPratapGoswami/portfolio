@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-const BackgroundCanvas = ({ onLoaded, className }) => {
+// instant: skip the loader and start as the settled grid (for pages without a loading screen)
+const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -13,8 +14,8 @@ const BackgroundCanvas = ({ onLoaded, className }) => {
         let animationFrameId;
 
         // Animation State
-        let phase = 'loading'; // loading, exploding, grid
-        let explosionProgress = 0;
+        let phase = instant ? 'grid' : 'loading'; // loading, exploding, grid
+        let explosionProgress = instant ? 1 : 0;
 
         // Configuration
         const spacing = 30;
@@ -258,7 +259,7 @@ const BackgroundCanvas = ({ onLoaded, className }) => {
         animate();
 
         // Start explosion after 2 seconds
-        setTimeout(() => {
+        const explodeTimer = instant ? 0 : setTimeout(() => {
             phase = 'exploding';
             if (onLoaded) onLoaded();
         }, 2000);
@@ -270,8 +271,9 @@ const BackgroundCanvas = ({ onLoaded, className }) => {
             window.removeEventListener('resize', handleResize);
             window.removeEventListener('mousemove', handleMouseMove);
             cancelAnimationFrame(animationFrameId);
+            clearTimeout(explodeTimer);
         };
-    }, [onLoaded]);
+    }, [onLoaded, instant]);
 
     return <canvas id="background-canvas" ref={canvasRef} className={className}></canvas>;
 };

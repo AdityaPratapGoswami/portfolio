@@ -248,6 +248,7 @@
 }
 
 /* Undo the site-wide heading styles so the type matches the mockup */
+.xp h1,
 .xp h2,
 .xp h3 {
     color: inherit;

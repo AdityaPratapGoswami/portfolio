@@ -1,18 +1,49 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
+import BackgroundCanvas from './BackgroundCanvas';
 import articles from '../articles';
+import { glowLeave, glowMove, useSmoothScroll } from '../hooks/motion';
 import '../styles/ArticlePage.css';
+import '../styles/cinematic.css';
+
+// Same colours as the Experience section: the newest article is green, the rest cycle
+const FEATURED_HUE = 152;
+const HUES = [268, 200, 330];
 
 const ArticlesIndex = () => {
+    const pageRef = useRef(null);
+    useSmoothScroll();
+
     useEffect(() => {
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.documentElement.setAttribute('data-theme', savedTheme);
         document.title = 'Writing | Aditya Pratap Goswami';
     }, []);
 
+    // Each block rises in as it comes into view
+    useEffect(() => {
+        const items = pageRef.current?.querySelectorAll('.rise');
+        if (!items?.length) return;
+        const observer = new IntersectionObserver(
+            (entries) => entries.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in-view');
+                    observer.unobserve(e.target);
+                }
+            }),
+            { threshold: 0.146 },
+        );
+        items.forEach((el) => observer.observe(el));
+        return () => observer.disconnect();
+    }, []);
+
+    const [latest, ...earlier] = articles;
+
     return (
-        <div className="article-page">
+        <div className="article-page article-page--index" ref={pageRef}>
+            <BackgroundCanvas instant />
+
             <nav className="navbar">
                 <div className="container">
                     <Link to="/" className="logo">APG.</Link>
@@ -22,27 +53,58 @@ const ArticlesIndex = () => {
                 </div>
             </nav>
 
-            <main className="articles-index">
-                <header className="article-header">
-                    <h1>Writing</h1>
-                    <div className="article-meta">
-                        {articles.length} {articles.length === 1 ? 'article' : 'articles'}
-                    </div>
-                </header>
+            <main className="xp writing-index">
+                <div className="xp-wrap">
+                    <header className="xp-head rise" style={{ '--i': 0 }}>
+                        <h1 className="xp-title">Writing</h1>
+                        <span className="writing-count">
+                            {articles.length} {articles.length === 1 ? 'article' : 'articles'}
+                        </span>
+                    </header>
 
-                <ul className="articles-list">
-                    {articles.map(({ slug, title, date, readTime, excerpt }) => (
-                        <li key={slug}>
-                            <Link to={`/article/${slug}`} className="articles-list-item">
-                                <div className="article-meta">
-                                    <span>{date}</span> • <span>{readTime}</span>
+                    {latest && (
+                        <div className="rise" style={{ '--i': 1 }}>
+                            <Link
+                                to={`/article/${latest.slug}`}
+                                className="xp-feature glow-card writing-feature"
+                                style={{ '--hue': FEATURED_HUE }}
+                                onPointerMove={glowMove}
+                                onPointerLeave={glowLeave}
+                            >
+                                <div className="xp-feature-id">
+                                    <span className="xp-feature-date">{latest.date} · Latest · {latest.readTime}</span>
+                                    <h2 className="xp-feature-name">{latest.title}</h2>
+                                    <p className="writing-excerpt">{latest.excerpt}</p>
                                 </div>
-                                <h2>{title}</h2>
-                                <p>{excerpt}</p>
+                                <span className="writing-cta">Read article <span className="arrow">→</span></span>
                             </Link>
-                        </li>
-                    ))}
-                </ul>
+                        </div>
+                    )}
+
+                    {earlier.length > 0 && (
+                        <div className="xp-ledger">
+                            <span className="xp-label rise" style={{ '--i': 2 }}>Earlier</span>
+                            {earlier.map(({ slug, title, date, readTime, excerpt }, i) => (
+                                <div className="rise" style={{ '--i': 3 + i }} key={slug}>
+                                    <Link
+                                        to={`/article/${slug}`}
+                                        className="xp-row glow-card writing-row"
+                                        style={{ '--hue': HUES[i % HUES.length] }}
+                                        onPointerMove={glowMove}
+                                        onPointerLeave={glowLeave}
+                                    >
+                                        <span className="xp-row-date">{date}</span>
+                                        <h2 className="xp-row-name">
+                                            {title}{'\u00a0'}<span className="arrow">→</span>
+                                        </h2>
+                                        <span className="writing-time">{readTime}</span>
+                                        <p className="writing-row-excerpt">{excerpt}</p>
+                                    </Link>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
             </main>
         </div>
     );
