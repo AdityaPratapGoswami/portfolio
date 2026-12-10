@@ -11,7 +11,7 @@ const IdeasAreEasy = () => (
 
         <h2 id="ideas">Ideas</h2>
         <blockquote className="article-quote">"Ideas are easy. Execution is everything."</blockquote>
-        <p>That line is from John Doerr, one of my favourite authors. If you haven't heard of him, his firm Kleiner Perkins invested in Google back in 1999, and he's the person who brought OKRs to Larry Page and Sergey Brin. I found him through his book <em>Measure What Matters</em>. It introduced me to the world of execution, but I was still far from knowing how to execute anything properly. Reading about execution, it turns out, is not execution. (I learned this the hard way. Twice.)</p>
+        <p>That line is from John Doerr, one of my favourite authors. His firm Kleiner Perkins invested in Google back in 1999, and he's the person who brought OKRs to Larry Page and Sergey Brin. So if you haven't heard of him, he was kind of a big deal. I found him through his book <em>Measure What Matters</em>. It introduced me to the world of execution, but I was still far from knowing how to execute anything properly. Reading about execution, it turns out, is not execution. (I learned this the hard way. Twice.)</p>
         <p>We all have that one friend who claims they had the idea for a multi-billion dollar startup first. I am that friend. Sadly, my bank account is not loaded with money to prove it. (I'm hopeful. Hope is free. That's the problem.)</p>
         <p>Here's the uncomfortable truth about ideas: they feel new. They almost never are.</p>
         <p>Google wasn't the first search engine. Yahoo and AltaVista were already around while Larry and Sergey were still in grad school. Apple wasn't the first company to make phones; Nokia and BlackBerry owned that world. And Tesla? Not the first electric car company. Elon Musk didn't even found it. Two engineers, Martin Eberhard and Marc Tarpenning, started Tesla in 2003. Musk came in as an investor in 2004 and only became CEO in 2008.</p>
@@ -19,20 +19,20 @@ const IdeasAreEasy = () => (
         <p>Drum roll, please.</p>
         <p>Yes, you guessed it right. Execution.</p>
         <p>Most ideas only feel original because you haven't Googled them yet. The moment you do, you find six startups, two dead ones, and a 2014 blog post from a guy in Ohio who had your exact idea and is now a dentist.</p>
-        <p>That's not a reason to quit. It's the most freeing thing you'll ever learn. If ideas are common, then having one isn't your edge. Your edge is the boring part that comes after, the part nobody else bothers with.</p>
+        <p>But hey! As counter intuitive as it may sound, that's not a reason to quit. It's the most freeing thing you'll ever learn. If ideas are common, then having one isn't your edge. Your edge is the boring part that comes after, the part nobody else bothers with.</p>
 
         <h2 id="execution">Execution</h2>
         <p>So what is execution, exactly?</p>
         <p>Bear with me, because I'm going to do my usual thing: ask a dumb question and then pretend to be enlightened by the answer.</p>
         <p>Most of us think execution means "working hard." It doesn't. Plenty of people work hard on the wrong thing for years. I once spent an entire Sunday building the perfect Notion dashboard for my fitness goals. Colour-coded. Linked databases. A little progress bar. It was beautiful.</p>
         <p>I did not go to the gym that week.</p>
-        <p>That Sunday felt like execution. It was actually planning, wearing a blazer.</p>
-        <p>Doerr's whole book is a fix for exactly this. His point is simple: a goal you can't measure is a wish. "I'll get fit" is a wish. "Ten pull-ups by March" is a plan. One of them lets you lie to yourself for months. The other tells you every Monday whether you're winning or losing.</p>
-        <p>If <Link to="/article/the-fight-about-the-dosa">my essay on love</Link> said love is discipline, then execution is discipline with a deadline and a number on it. Same muscle, office clothes.</p>
+        <p>That Sunday felt like execution. It was actually procrastination, wearing a blazer.</p>
+        <p>Doerr's whole book is a fix for exactly this. His point is simple: a goal you can't measure is a wish. "I'll get fit" is a wish. "Ten pull-ups by March" is a plan. One of them lets you lie to yourself for months. The other tells you every Monday whether you're winning or losing, and who likes losing?</p>
+        <p>If <Link to="/article/the-fight-about-the-dosa">one of my articles</Link> said love is discipline, then execution is discipline with a deadline and a number on it. Same muscle, office clothes.</p>
 
         <h2 id="the-part-nobody-tells-you">The Part Nobody Tells You</h2>
         <p>Now for the part that genuinely changed how I think.</p>
-        <p>Walter Isaacson's biography of Musk describes something Musk calls "the algorithm." It's five steps, and he's apparently repeated them to his engineers to an annoying degree:</p>
+        <p>Walter Isaacson's biography of Musk describes something Musk calls "the algorithm." It's five steps, and he's apparently repeated them to his engineers to an annoying degree (like I repeat my unfunny jokes):</p>
         <ol>
             <li>Question every requirement.</li>
             <li>Delete any part or process you can.</li>
@@ -42,7 +42,7 @@ const IdeasAreEasy = () => (
         </ol>
         <p>Read that list again. Look at the first two steps.</p>
         <p>The world's most famous "execution machine" doesn't start by doing more. He starts by doing less. Question it. Delete it. Only then do you make the rest better, then faster, then automatic.</p>
-        <p>And the order matters more than the steps. According to Isaacson, Musk learned it the painful way during Tesla's production crises. He had tried to automate everything first. Then he realised he had spent huge amounts of time speeding up processes that should never have existed.</p>
+        <p>And the order matters more than the steps. According to Isaacson, Musk learned it the painful way during Tesla's production crises. He had tried to automate everything first. Then he realised he had spent huge amounts of time speeding up processes that should never have existed, like I spent putting efforts in a relationship with a girl I shouldn't have dated in the first place.</p>
         <p>That's the most common execution mistake on the planet: making something efficient that shouldn't exist at all.</p>
         <p>You've done it. I've done it. The six-step morning routine where step four is "journal gratitude in three colours." The study plan so detailed that following the plan becomes a full-time job. The college fest committee with eleven WhatsApp groups and zero decisions.</p>
         <p>Musk has a line for this: "The best part is no part." And he has a test for whether you've deleted enough. If you don't end up adding back at least 10% of what you cut, you didn't cut enough.</p>
