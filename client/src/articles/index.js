@@ -1,3 +1,4 @@
+import DesignersItsDoneBro from './DesignersItsDoneBro';
 import IdeasAreEasy from './IdeasAreEasy';
 import AbsoluteFreedomIsMeaningless from './AbsoluteFreedomIsMeaningless';
 import FightAboutTheDosa from './FightAboutTheDosa';
@@ -5,6 +6,21 @@ import EmotionalIntelligence from './EmotionalIntelligence';
 
 // Newest first. The Blogs section and the /article/:slug route both read from this list.
 const articles = [
+    {
+        slug: 'designers-its-done-bro',
+        title: "Designers, It's Done Bro (Not Really)",
+        date: 'Dec 14, 2026',
+        readTime: '6 min read',
+        excerpt: 'MCP is the new HTTP. Why the app was never where the value lived, why the clicks are leaving search, and how I replaced my own app during a tea break.',
+        toc: [
+            { id: 'the-app-is-not-where-the-value-is', label: 'The App Is Not Where the Value Is' },
+            { id: 'seo-is-moving-out', label: 'SEO is Moving Out' },
+            { id: 'run-experiments', label: 'Run Experiments' },
+            { id: 'back-to-my-bored-junior', label: 'Back to My Bored Junior' },
+            { id: 'sources', label: 'Sources' },
+        ],
+        Body: DesignersItsDoneBro,
+    },
     {
         slug: 'ideas-are-easy',
         title: 'Ideas Are Easy',

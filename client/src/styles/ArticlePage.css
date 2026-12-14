@@ -361,7 +361,8 @@
 }
 
 /* Links to other articles */
-.article-content p a {
+.article-content p a,
+.article-content li a {
     color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 1px;
@@ -369,8 +370,15 @@
     transition: opacity 0.382s;
 }
 
-.article-content p a:hover {
+.article-content p a:hover,
+.article-content li a:hover {
     opacity: 0.618;
+}
+
+/* Sources list at the end of an article */
+.article-content .article-sources li {
+    font-size: var(--fs-sm);
+    color: var(--text-secondary);
 }
 
 /* Desktop/Mobile Visibility Utilities */
