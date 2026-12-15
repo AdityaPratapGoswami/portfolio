@@ -9,6 +9,17 @@
     /* Black for monochrome look */
     --border-color: #E5E7EB;
 
+    /* Accent palette (Fibonacci rule): one base hue, each role 144deg further round
+       the wheel. Saturation and brightness use Fibonacci steps, written as HSB through
+       hwb(): HSB(s, b) = hwb((1 - s) * b, 1 - b). Neutrals above stay monochrome. */
+    --hue-base: 152;
+    --hue-step: 144;
+    --hue-1: var(--hue-base);                                  /* 152 green */
+    --hue-2: calc(var(--hue-base) + var(--hue-step));          /* 296 violet */
+    --hue-3: calc(var(--hue-base) + var(--hue-step) * 2);      /*  80 lime */
+    --hue-4: calc(var(--hue-base) + var(--hue-step) * 3);      /* 224 blue */
+    --hue-5: calc(var(--hue-base) + var(--hue-step) * 4);      /*   8 coral */
+
     /* Spacing: golden-ratio scale, 1rem x phi^n (phi = 1.618) */
     --phi: 1.618;
     --space-3xs: 0.236rem;  /* phi^-3 */

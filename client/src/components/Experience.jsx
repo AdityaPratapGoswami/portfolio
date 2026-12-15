@@ -8,7 +8,7 @@ const FEATURED = {
     date: "Jan '26 – Jul '26 · Latest",
     company: 'Cityflo',
     role: 'Product Management Intern',
-    hue: 152, // each role keeps its own bar colour
+    hue: 'var(--hue-1)', // each role takes the next hue in the palette (variables.css)
     blurb: 'Turned first-time riders into regulars through pricing, packs and win-back campaigns.',
     stats: [
         { label: 'Bridge Pack', value: '30% → 52%', bar: [0.3, 0.52], text: 'Trial to full ride-pack conversion. +15.6% RPU, ₹13.4L/mo.' },
@@ -23,7 +23,7 @@ const EARLIER = [
     {
         date: "Jun '24 – Sep '24",
         company: 'Eshway',
-        hue: 268,
+        hue: 'var(--hue-2)',
         role: 'Product Management Intern',
         metric: { value: '40h → 1h', label: 'project setup time', bar: [1, 0.025] },
         details: [
@@ -34,7 +34,7 @@ const EARLIER = [
     {
         date: "Jul '23 – Sep '23",
         company: 'Paathshala',
-        hue: 200,
+        hue: 'var(--hue-3)',
         role: 'Full Stack Web Developer Intern',
         metric: { value: '25% faster', label: 'page loads (MERN stack)', bar: [1, 0.75] },
         details: [
@@ -45,7 +45,7 @@ const EARLIER = [
     {
         date: "Jun '23 – Jul '23",
         company: 'NoQs Digital',
-        hue: 330,
+        hue: 'var(--hue-4)',
         role: 'Data Analyst Intern',
         metric: { value: '+30%', label: 'operational efficiency', bar: [0.769, 1] },
         details: [

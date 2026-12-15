@@ -229,7 +229,7 @@
     --xp-text-2: #374151;
     --xp-muted: #6B7280;
     --xp-label: #6B7280;
-    --xp-accent: #15803D;
+    --xp-accent: hwb(var(--hue-1) 4% 66%); /* HSB 89/34: 8.7:1 on white */
     color: var(--xp-text);
     font-family: var(--font-body);
     line-height: normal;
@@ -244,7 +244,7 @@
     --xp-text-2: #c9c9c6;
     --xp-muted: #a1a1a1;
     --xp-label: #8b8b8b;
-    --xp-accent: #6ee7a8;
+    --xp-accent: hwb(var(--hue-1) 40% 11%); /* HSB 55/89 */
 }
 
 /* Undo the site-wide heading styles so the type matches the mockup */
@@ -331,7 +331,7 @@
     inset: 0 auto 0 0;
     width: calc(var(--from) * 100%);
     border-radius: inherit;
-    background: hsl(var(--hue) 55% 45%);
+    background: hwb(var(--hue) 6% 45%); /* HSB 89/55 */
     transition: width 1.618s var(--ease-out) calc(0.382s + var(--delay, 0ms));
 }
 
@@ -340,7 +340,7 @@
 }
 
 [data-theme="dark"] .xp-bar span {
-    background: hsl(var(--hue) 70% 65%);
+    background: hwb(var(--hue) 40% 11%); /* HSB 55/89 */
 }
 
 .xp-bar::after {
@@ -612,7 +612,7 @@
 
 /* ============================== GLOWING CARDS ============================== */
 .glow-card {
-    --hue: 38;
+    --hue: var(--hue-1);
     position: relative;
     isolation: isolate;
     overflow: visible;
@@ -622,11 +622,11 @@
 
 /* A different light pools under each card */
 .glow-card:nth-child(4n + 2),
-.project-card-link:nth-child(4n + 2) .glow-card { --hue: 152; }
+.project-card-link:nth-child(4n + 2) .glow-card { --hue: var(--hue-2); }
 .glow-card:nth-child(4n + 3),
-.project-card-link:nth-child(4n + 3) .glow-card { --hue: 268; }
+.project-card-link:nth-child(4n + 3) .glow-card { --hue: var(--hue-3); }
 .glow-card:nth-child(4n + 4),
-.project-card-link:nth-child(4n + 4) .glow-card { --hue: 330; }
+.project-card-link:nth-child(4n + 4) .glow-card { --hue: var(--hue-4); }
 
 /* Light pooling underneath */
 .glow-card::before {
@@ -638,7 +638,7 @@
     height: 61.8%;
     z-index: -1;
     border-radius: 50%;
-    background: radial-gradient(closest-side, hsl(var(--hue) 90% 62% / 0.55), transparent);
+    background: radial-gradient(closest-side, hwb(var(--hue) 10% 11% / 0.55), transparent);
     filter: blur(2.618rem);
     opacity: 0.382;
     transition: opacity 0.618s var(--ease-out);
@@ -651,14 +651,14 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), hsl(var(--hue) 90% 75% / 0.1), transparent 61.8%);
+    background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), hwb(var(--hue) 66% 0% / 0.1), transparent 61.8%);
     opacity: 0;
     transition: opacity 0.382s var(--ease-out);
     pointer-events: none;
 }
 
 .glow-card:hover {
-    border-color: hsl(var(--hue) 60% 60% / 0.382);
+    border-color: hwb(var(--hue) 40% 11% / 0.382);
 }
 
 .glow-card:hover::before {

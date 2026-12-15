@@ -7,9 +7,9 @@ import { glowLeave, glowMove, useSmoothScroll } from '../hooks/motion';
 import '../styles/ArticlePage.css';
 import '../styles/cinematic.css';
 
-// Same colours as the Experience section: the newest article is green, the rest cycle
-const FEATURED_HUE = 152;
-const HUES = [268, 200, 330];
+// Palette hues from variables.css: the newest article takes the base hue, the rest cycle
+const FEATURED_HUE = 'var(--hue-1)';
+const HUES = ['var(--hue-2)', 'var(--hue-3)', 'var(--hue-4)'];
 
 const ArticlesIndex = () => {
     const pageRef = useRef(null);

@@ -247,7 +247,7 @@
 
 .writing-feature:focus-visible,
 .writing-row:focus-visible {
-    outline: 2px solid hsl(var(--hue) 70% 60%);
+    outline: 2px solid hwb(var(--hue) 40% 11%);
     outline-offset: 4px;
 }
 
