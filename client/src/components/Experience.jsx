@@ -1,31 +1,30 @@
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useScrollTrigger } from '../hooks/useScrollTrigger';
 import { glowLeave, glowMove } from '../hooks/motion';
 
-// Latest role, shown as a featured card with a strip of results.
+// Roles, newest first. Each card stacks on the one before it as you scroll.
+// hue: the next colour in the palette (variables.css).
 // bar: [before, after] as a share of the track; relative lifts start at 1 / (1 + lift) and end full.
-const FEATURED = {
-    date: "Jan '26 – Jul '26 · Latest",
-    company: 'Cityflo',
-    role: 'Product Management Intern',
-    hue: 'var(--hue-1)', // each role takes the next hue in the palette (variables.css)
-    blurb: 'Turned first-time riders into regulars through pricing, packs and win-back campaigns.',
-    stats: [
-        { label: 'Bridge Pack', value: '30% → 52%', bar: [0.3, 0.52], text: 'Trial to full ride-pack conversion. +15.6% RPU, ₹13.4L/mo.' },
-        { label: 'Freecash', value: '+3.5%', bar: [0.966, 1], text: 'New-user RPU, promo repackaged as wallet credit. +2.1% 10th-ride conversion, ₹8.5L/mo.' },
-        { label: 'Win-back', value: '+10%', bar: [0.909, 1], text: 'Reactivation from targeted lapsed-user campaigns. +8% RPU.' },
-        { label: 'Ride 2', value: '+18%', bar: [0.847, 1], text: 'Conversion on price-sensitive routes after fixing Ride 2 drop-off. +8.7% RPU.' },
-    ],
-};
-
-// Earlier roles, shown as a ledger
-const EARLIER = [
+const ROLES = [
+    {
+        date: "Jan '26 – Jul '26 · Latest",
+        company: 'Cityflo',
+        role: 'Product Management Intern',
+        hue: 'var(--hue-1)',
+        hero: { value: '30% → 52%', label: 'Bridge Pack: trial to full ride-pack conversion', note: '+15.6% RPU, ₹13.4L/mo', bar: [0.3, 0.52] },
+        blurb: 'Turned first-time riders into regulars through pricing, packs and win-back campaigns.',
+        stats: [
+            { label: 'Freecash', value: '+3.5%', bar: [0.966, 1], text: 'New-user RPU, promo repackaged as wallet credit. ₹8.5L/mo.' },
+            { label: 'Win-back', value: '+10%', bar: [0.909, 1], text: 'Reactivation from targeted lapsed-user campaigns.' },
+            { label: 'Ride 2', value: '+18%', bar: [0.847, 1], text: 'Conversion on price-sensitive routes after fixing Ride 2 drop-off.' },
+        ],
+    },
     {
         date: "Jun '24 – Sep '24",
         company: 'Eshway',
-        hue: 'var(--hue-2)',
         role: 'Product Management Intern',
-        metric: { value: '40h → 1h', label: 'project setup time', bar: [1, 0.025] },
+        hue: 'var(--hue-2)',
+        hero: { value: '40h → 1h', label: 'Project setup time', bar: [1, 0.025] },
         details: [
             'Developed proprietary “Roots” methodology integrating Balanced Scorecard & OKRs.',
             'Compiled investor deck securing $1M funding.',
@@ -34,9 +33,9 @@ const EARLIER = [
     {
         date: "Jul '23 – Sep '23",
         company: 'Paathshala',
-        hue: 'var(--hue-3)',
         role: 'Full Stack Web Developer Intern',
-        metric: { value: '25% faster', label: 'page loads (MERN stack)', bar: [1, 0.75] },
+        hue: 'var(--hue-3)',
+        hero: { value: '25% faster', label: 'Page loads (MERN stack)', bar: [1, 0.75] },
         details: [
             'Reduced API response times by 20%.',
             'Strengthened app security with JWT & OAuth.',
@@ -45,9 +44,9 @@ const EARLIER = [
     {
         date: "Jun '23 – Jul '23",
         company: 'NoQs Digital',
-        hue: 'var(--hue-4)',
         role: 'Data Analyst Intern',
-        metric: { value: '+30%', label: 'operational efficiency', bar: [0.769, 1] },
+        hue: 'var(--hue-4)',
+        hero: { value: '+30%', label: 'Operational efficiency', bar: [0.769, 1] },
         details: [
             'Honored with “Best Intern Award” by the CEO.',
             'Analyzed 100+ investment records with Excel & Power BI.',
@@ -55,81 +54,176 @@ const EARLIER = [
     },
 ];
 
+const pad = (n) => String(n).padStart(2, '0');
+
 // A tick marks where the number started; the fill slides to where it ended up
-const Bar = ({ from, to, hue, delay }) => (
-    <div className="xp-bar" aria-hidden="true" style={{ '--from': from, '--to': to, '--hue': hue, '--delay': `${delay}ms` }}>
+const Bar = ({ from, to, delay = 0 }) => (
+    <div className="xp-bar" aria-hidden="true" style={{ '--from': from, '--to': to, '--delay': `${delay}ms` }}>
         <span />
     </div>
 );
 
+// Where cards pin, read from the CSS so the two never disagree
+const pinLine = (el) => parseFloat(getComputedStyle(el).getPropertyValue('--xs-top')) || 0;
+
 const Experience = () => {
-    // Each block's bars run when that block scrolls into view
-    const { containerRef: stripRef, isVisible: stripIn } = useScrollTrigger({ threshold: 0.382 });
-    const { containerRef: ledgerRef, isVisible: ledgerIn } = useScrollTrigger({ threshold: 0.236 });
+    const listRef = useRef(null);
+    const [active, setActive] = useState(0);
+    const [seen, setSeen] = useState(() => new Set());
+
+    useEffect(() => {
+        const list = listRef.current;
+        if (!list) return;
+        const anchors = [...list.querySelectorAll('.xs-anchor')];
+        const cards = [...list.querySelectorAll('.xs-card')];
+
+        // Every card takes the height of the tallest, so each one fully covers the last.
+        // Cards only pin when they fit below the pin line; a pinned card taller than the
+        // screen would hide its own bottom.
+        const size = () => {
+            list.style.removeProperty('--xs-h');
+            const h = Math.max(...cards.map((c) => c.offsetHeight));
+            list.style.setProperty('--xs-h', `${h}px`);
+            const room = document.documentElement.clientHeight - pinLine(list) - 16;
+            list.dataset.stack = h <= room ? 'on' : 'off';
+        };
+        size();
+        // Watch the card contents, not the list: the shared min-height holds the list's
+        // size fixed, so it would never report content getting shorter.
+        const ro = new ResizeObserver(size);
+        list.querySelectorAll('.xs-body > *, .xs-panel > *').forEach((el) => ro.observe(el));
+        document.fonts?.ready.then(size);
+        window.addEventListener('resize', size);
+
+        // The current role is the last one whose anchor (not sticky) has reached the pin line
+        let frame = 0;
+        const update = () => {
+            frame = 0;
+            const pin = pinLine(list);
+            let current = 0;
+            anchors.forEach((a, i) => {
+                if (a.getBoundingClientRect().top <= pin + 1) current = i;
+            });
+            setActive(current);
+        };
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+
+        // Bars run the first time each card comes into view
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+                if (!e.isIntersecting) return;
+                const i = cards.indexOf(e.target);
+                setSeen((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
+                io.unobserve(e.target);
+            });
+        }, { threshold: 0.382 });
+        cards.forEach((c) => io.observe(c));
+
+        return () => {
+            ro.disconnect();
+            io.disconnect();
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+            window.removeEventListener('resize', size);
+            cancelAnimationFrame(frame);
+        };
+    }, []);
+
+    const goTo = (i) => {
+        const list = listRef.current;
+        const anchor = list?.querySelectorAll('.xs-anchor')[i];
+        if (!anchor) return;
+        const y = anchor.getBoundingClientRect().top + window.scrollY - pinLine(list);
+        if (window.__lenis) window.__lenis.scrollTo(y);
+        else window.scrollTo({ top: y, behavior: 'smooth' });
+    };
 
     return (
-    <section id="experience" className="xp">
-        <div className="xp-wrap">
-            <div className="xp-head">
-                <h2 className="xp-title">Experience</h2>
-                <Link className="xp-resume" to="/resume">Full resume →</Link>
-            </div>
+        <section id="experience" className="xp xs">
+            <div className="xp-wrap xs-wrap">
+                <aside className="xs-side">
+                    <h2 className="xp-title">Experience</h2>
+                    <ol className="xs-nav">
+                        {ROLES.map(({ company, hue }, i) => (
+                            <li key={company}>
+                                <button
+                                    type="button"
+                                    className={`xs-nav-item${active === i ? ' is-active' : ''}`}
+                                    style={{ '--hue': hue }}
+                                    aria-current={active === i ? 'step' : undefined}
+                                    onClick={() => goTo(i)}
+                                >
+                                    <span className="xs-nav-num">{pad(i + 1)}</span>
+                                    {company}
+                                </button>
+                            </li>
+                        ))}
+                    </ol>
+                    <Link className="xp-resume" to="/resume">Full resume →</Link>
+                </aside>
 
-            <article
-                className="xp-feature glow-card"
-                style={{ '--hue': FEATURED.hue }}
-                onPointerMove={glowMove}
-                onPointerLeave={glowLeave}
-            >
-                <div className="xp-feature-top">
-                    <div className="xp-feature-id">
-                        <span className="xp-feature-date">{FEATURED.date}</span>
-                        <h3 className="xp-feature-name">{FEATURED.company}</h3>
-                        <p className="xp-feature-role">{FEATURED.role}</p>
-                    </div>
-                    <p className="xp-feature-blurb">{FEATURED.blurb}</p>
-                </div>
+                <div className="xs-list" ref={listRef}>
+                    {ROLES.map(({ date, company, role, hue, hero, blurb, stats, details }, i) => (
+                        <Fragment key={company}>
+                            <div className="xs-anchor" aria-hidden="true" />
+                            <article
+                                className={`xs-card${seen.has(i) ? ' in-view' : ''}`}
+                                style={{ '--hue': hue, zIndex: i + 1 }}
+                            >
+                                <div
+                                    className="xs-panel glow-card"
+                                    // set here too: the shared .glow-card rule would otherwise reset it to the base hue
+                                    style={{ '--hue': hue }}
+                                    onPointerMove={glowMove}
+                                    onPointerLeave={glowLeave}
+                                >
+                                    <strong className="xp-num xs-hero">{hero.value}</strong>
+                                    <Bar from={hero.bar[0]} to={hero.bar[1]} />
+                                    <span className="xs-hero-label">{hero.label}</span>
+                                    {hero.note && <span className="xs-hero-note">{hero.note}</span>}
+                                </div>
 
-                <div className={`xp-strip${stripIn ? ' in-view' : ''}`} ref={stripRef}>
-                    {FEATURED.stats.map(({ label, value, bar, text }, i) => (
-                        <div className={`xp-stat${i === 0 ? ' xp-stat--lead' : ''}`} key={label}>
-                            <span className="xp-label">{label}</span>
-                            <strong className="xp-num">{value}</strong>
-                            <Bar from={bar[0]} to={bar[1]} hue={FEATURED.hue} delay={i * 146} />
-                            <p>{text}</p>
-                        </div>
+                                <div className="xs-body">
+                                    <span className="xs-step">{pad(i + 1)}</span>
+                                    <span className="xs-date">{date}</span>
+                                    <h3 className="xs-name">{company}</h3>
+                                    <p className="xs-role">{role}</p>
+                                    {blurb && <p className="xs-blurb">{blurb}</p>}
+
+                                    {stats && (
+                                        <div className="xs-stats">
+                                            {stats.map((s, j) => (
+                                                <div className="xs-stat" key={s.label}>
+                                                    <div className="xs-stat-head">
+                                                        <span className="xp-label">{s.label}</span>
+                                                        <strong className="xp-num">{s.value}</strong>
+                                                    </div>
+                                                    <Bar from={s.bar[0]} to={s.bar[1]} delay={(j + 1) * 146} />
+                                                    <p>{s.text}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {details && (
+                                        <ul className="xs-details">
+                                            {details.map((d) => <li key={d}>{d}</li>)}
+                                        </ul>
+                                    )}
+
+                                    <span className="xs-count" aria-hidden="true">
+                                        {pad(i + 1)} / {pad(ROLES.length)}
+                                    </span>
+                                </div>
+                            </article>
+                        </Fragment>
                     ))}
                 </div>
-            </article>
-
-            <div className={`xp-ledger${ledgerIn ? ' in-view' : ''}`} ref={ledgerRef}>
-                <span className="xp-label">Earlier</span>
-                {EARLIER.map(({ date, company, role, hue, metric, details }, i) => (
-                    <article
-                        className="xp-row glow-card"
-                        key={company}
-                        style={{ '--hue': hue }}
-                        onPointerMove={glowMove}
-                        onPointerLeave={glowLeave}
-                    >
-                        <span className="xp-row-date">{date}</span>
-                        <div className="xp-row-id">
-                            <h3 className="xp-row-name">{company}</h3>
-                            <p className="xp-row-role">{role}</p>
-                        </div>
-                        <div className="xp-row-metric">
-                            <strong className="xp-num">{metric.value}</strong>
-                            <Bar from={metric.bar[0]} to={metric.bar[1]} hue={hue} delay={i * 146} />
-                            <span>{metric.label}</span>
-                        </div>
-                        <ul>
-                            {details.map((d) => <li key={d}>{d}</li>)}
-                        </ul>
-                    </article>
-                ))}
             </div>
-        </div>
-    </section>
+        </section>
     );
 };
 

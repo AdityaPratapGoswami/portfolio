@@ -544,6 +544,356 @@
     .xp-row-date { padding-top: 0; }
 }
 
+/* ====================== EXPERIENCE: STACKING CARDS ======================
+   Each role is a sticky card pinned at --xs-top, so the next one slides over it.
+   A sticky list beside the cards marks the role in view. Cards only pin when
+   they fit on screen (JS sets data-stack on the list). */
+.xs {
+    --xs-top: 112px; /* just under the 73px navbar */
+}
+
+.xp-wrap.xs-wrap {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+}
+
+.xs-side {
+    position: sticky;
+    top: var(--xs-top);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.xs .xp-title {
+    font-size: clamp(44px, 4.4vw, 60px);
+}
+
+.xs-nav {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.xs-nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    background: transparent;
+    border: 1px solid var(--xp-line);
+    border-radius: 10px;
+    color: var(--xp-muted);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.382s var(--ease-out), border-color 0.382s var(--ease-out), background-color 0.382s var(--ease-out);
+}
+
+.xs-nav-num {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 24px;
+    border-radius: 5px;
+    transition: background-color 0.382s var(--ease-out), color 0.382s var(--ease-out);
+}
+
+.xs-nav-item:hover {
+    color: var(--xp-text);
+}
+
+.xs-nav-item.is-active {
+    color: var(--xp-text);
+    border-color: hwb(var(--hue) 6% 45%);
+    background: var(--xp-card);
+}
+
+[data-theme="dark"] .xs-nav-item.is-active {
+    border-color: hwb(var(--hue) 40% 11%);
+}
+
+.xs-nav-item.is-active .xs-nav-num {
+    background: hwb(var(--hue) 40% 11%);
+    color: #0b0b0b;
+}
+
+.xs-nav-item:focus-visible {
+    outline: 2px solid hwb(var(--hue) 40% 11%);
+    outline-offset: 3px;
+}
+
+/* Cards */
+.xs-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.xs-anchor {
+    height: 0;
+}
+
+.xs-card {
+    /* role colour as ink: dark enough on white, bright on black */
+    --xs-ink: hwb(var(--hue) 4% 66%);
+    position: relative;
+    box-sizing: border-box;
+    margin-bottom: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.854fr) minmax(0, 1.146fr);
+    background: var(--xp-card);
+    border: 1px solid var(--xp-line);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+[data-theme="dark"] .xs-card {
+    --xs-ink: hwb(var(--hue) 40% 11%);
+}
+
+.xs-list[data-stack="on"] .xs-card {
+    position: sticky;
+    top: var(--xs-top);
+    min-height: var(--xs-h, auto);
+}
+
+/* Headline number. The panel is a glow-card like the project and article cards:
+   colour only shows as light (a pool underneath, a cursor sheen, a hover tint).
+   The card clips the pool so it stays inside. */
+.xs-panel {
+    container-type: inline-size;
+    position: relative;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    border-right: 1px solid var(--xp-line);
+}
+
+.xs .xs-hero {
+    /* scales with the panel, so the widest number ("30% -> 52%") always fits */
+    font-size: clamp(30px, 18cqi, 52px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--xs-ink);
+}
+
+.xs .xs-panel .xp-bar {
+    max-width: 320px;
+}
+
+.xs-hero-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--xp-label);
+}
+
+.xs-hero-note {
+    font-size: 15px;
+    color: var(--xp-muted);
+}
+
+/* Glow without the tilt: tilting part of a pinned card reads as wobble */
+.xs-panel.glow-card {
+    transform: none;
+    overflow: hidden;
+}
+
+/* Text side */
+.xs-body {
+    position: relative;
+    padding: 32px 36px 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.xs-step {
+    margin-bottom: 14px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--xs-ink);
+    background: hwb(var(--hue) 40% 11% / 0.16);
+}
+
+.xs-date {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--xs-ink);
+}
+
+.xs .xs-name {
+    margin: 4px 0 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.05;
+}
+
+.xs-role {
+    margin: 0;
+    font-size: 16px;
+    color: var(--xp-muted);
+}
+
+.xs-blurb {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--xp-text-2);
+}
+
+.xs-stats {
+    align-self: stretch;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--xp-line);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.xs-stat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.xs-stat .xp-num {
+    font-size: 22px;
+}
+
+.xs-stat .xp-bar {
+    margin: 6px 0 5px;
+}
+
+.xs-stat p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--xp-muted);
+}
+
+.xs-details {
+    margin: 20px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--xp-text-2);
+}
+
+.xs-count {
+    position: absolute;
+    right: 40px;
+    bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--xp-label);
+}
+
+@media (max-width: 1199px) and (min-width: 961px) {
+    .xp-wrap.xs-wrap {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .xs-body {
+        padding: 28px 28px 52px;
+    }
+
+    .xs-count {
+        right: 28px;
+    }
+}
+
+@media (max-width: 960px) {
+    .xp-wrap.xs-wrap {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .xs-side {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        padding-bottom: 32px;
+        border-bottom: 1px solid var(--xp-line);
+    }
+
+    .xs-nav {
+        display: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .xs {
+        --xs-top: 88px;
+    }
+
+    .xs-card {
+        grid-template-columns: minmax(0, 1fr);
+        margin-bottom: 20px;
+    }
+
+    .xs-panel {
+        padding: 24px;
+        gap: 10px;
+        border-right: 0;
+        border-bottom: 1px solid var(--xp-line);
+    }
+
+    /* the four metrics already say this; dropping it lets Cityflo fit a phone screen */
+    .xs-blurb {
+        display: none;
+    }
+
+    .xs-body {
+        padding: 22px 24px 44px;
+    }
+
+    .xs-step {
+        margin-bottom: 10px;
+    }
+
+    .xs .xs-name {
+        font-size: 34px;
+    }
+
+    .xs-count {
+        right: 24px;
+        bottom: 18px;
+    }
+}
+
 /* ============================== PROOF NUMBERS ============================== */
 .proof-section {
     padding: var(--space-xl) 0;
