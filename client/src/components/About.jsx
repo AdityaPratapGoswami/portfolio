@@ -152,7 +152,11 @@ const About = () => {
                         >
                             <div className="profile-image-wrapper">
                                 <div className="glow-overlay"></div>
-                                <img src="/assets/images/profile_v2.png" alt="Aditya Pratap Goswami" className="profile-image" />
+                                <img src="/assets/images/profile_backdrop.webp" alt="" className="profile-image" />
+                            </div>
+                            {/* Same photo, person only: grows out over the top of the frame on hover */}
+                            <div className="profile-pop">
+                                <img src="/assets/images/profile_cutout.webp" alt="Aditya Pratap Goswami" className="profile-image profile-person" />
                             </div>
                         </div>
                         <div className="about-copy">

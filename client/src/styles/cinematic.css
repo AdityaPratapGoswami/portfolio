@@ -1333,6 +1333,10 @@
         opacity: 1 !important;
     }
 
+    .profile-card .profile-image {
+        transform: none !important; /* colour still returns on hover, without the movement */
+    }
+
     .mask-title-line,
     .closing-line > span {
         translate: 0 0;
