@@ -1,9 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { glowLeave, glowMove } from '../hooks/motion';
+import { animate, spring } from 'animejs';
+import { glowLeave, glowMove, prefersReducedMotion } from '../hooks/motion';
 
 // Roles, newest first. Each card stacks on the one before it as you scroll.
 // hue: the next colour in the palette (variables.css).
+// value: the last number runs when it scrolls into view; from is where it starts (0 if absent).
 // bar: [before, after] as a share of the track; relative lifts start at 1 / (1 + lift) and end full.
 const ROLES = [
     {
@@ -11,7 +13,7 @@ const ROLES = [
         company: 'Cityflo',
         role: 'Product Management Intern',
         hue: 'var(--hue-1)',
-        hero: { value: '30% → 52%', label: 'Bridge Pack: trial to full ride-pack conversion', note: '+15.6% RPU, ₹13.4L/mo', bar: [0.3, 0.52] },
+        hero: { value: '30% → 52%', from: 30, label: 'Bridge Pack: trial to full ride-pack conversion', note: '+15.6% RPU, ₹13.4L/mo', bar: [0.3, 0.52] },
         blurb: 'Turned first-time riders into regulars through pricing, packs and win-back campaigns.',
         stats: [
             { label: 'Freecash', value: '+3.5%', bar: [0.966, 1], text: 'New-user RPU, promo repackaged as wallet credit. ₹8.5L/mo.' },
@@ -24,7 +26,7 @@ const ROLES = [
         company: 'Eshway',
         role: 'Product Management Intern',
         hue: 'var(--hue-2)',
-        hero: { value: '40h → 1h', label: 'Project setup time', bar: [1, 0.025] },
+        hero: { value: '40h → 1h', from: 40, label: 'Project setup time', bar: [1, 0.025] },
         details: [
             'Developed proprietary “Roots” methodology integrating Balanced Scorecard & OKRs.',
             'Compiled investor deck securing $1M funding.',
@@ -57,11 +59,25 @@ const ROLES = [
 const pad = (n) => String(n).padStart(2, '0');
 
 // A tick marks where the number started; the fill slides to where it ended up
-const Bar = ({ from, to, delay = 0 }) => (
-    <div className="xp-bar" aria-hidden="true" style={{ '--from': from, '--to': to, '--delay': `${delay}ms` }}>
+const Bar = ({ from, to }) => (
+    <div className="xp-bar" aria-hidden="true" style={{ '--from': from, '--to': to }}>
         <span />
     </div>
 );
+
+// Screen readers always get the final value; only the visible copy runs
+const Num = ({ value, from = 0, className = '' }) => (
+    <strong className={`xp-num ${className}`}>
+        <span className="xp-sr">{value}</span>
+        <span aria-hidden="true" data-run data-value={value} data-from={from}>{value}</span>
+    </strong>
+);
+
+// Splits "30% → 52%" into the text around its last number, and that number
+const lastNumber = (value) => {
+    const [, before, number, after] = value.match(/^(.*?)(\d+(?:\.\d+)?)(\D*)$/);
+    return { before, to: parseFloat(number), after, decimals: (number.split('.')[1] || '').length };
+};
 
 // Where cards pin, read from the CSS so the two never disagree
 const pinLine = (el) => parseFloat(getComputedStyle(el).getPropertyValue('--xs-top')) || 0;
@@ -69,7 +85,8 @@ const pinLine = (el) => parseFloat(getComputedStyle(el).getPropertyValue('--xs-t
 const Experience = () => {
     const listRef = useRef(null);
     const [active, setActive] = useState(0);
-    const [seen, setSeen] = useState(() => new Set());
+    const navRef = useRef(null);
+    const glideRef = useRef(null);
 
     useEffect(() => {
         const list = listRef.current;
@@ -111,26 +128,80 @@ const Experience = () => {
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll);
 
-        // Bars run the first time each card comes into view
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => {
-                if (!e.isIntersecting) return;
-                const i = cards.indexOf(e.target);
-                setSeen((prev) => (prev.has(i) ? prev : new Set(prev).add(i)));
-                io.unobserve(e.target);
-            });
-        }, { threshold: 0.382 });
-        cards.forEach((c) => io.observe(c));
-
         return () => {
             ro.disconnect();
-            io.disconnect();
             window.removeEventListener('scroll', onScroll);
             window.removeEventListener('resize', onScroll);
             window.removeEventListener('resize', size);
             cancelAnimationFrame(frame);
         };
     }, []);
+
+    // Each number and its bar run together, once, when the number is inside the screen.
+    // The margin stays small: a pinned card stops moving, so its lowest number must already count.
+    useEffect(() => {
+        if (prefersReducedMotion()) return; // numbers are already final; CSS fills the bars
+        const metrics = [...listRef.current.querySelectorAll('[data-metric]')].map((el) => {
+            const num = el.querySelector('[data-run]');
+            const bar = el.querySelector('.xp-bar');
+            const from = parseFloat(num.dataset.from);
+            const { before, to, after, decimals } = lastNumber(num.dataset.value);
+            const barFrom = parseFloat(bar.style.getPropertyValue('--from'));
+            const barTo = parseFloat(bar.style.getPropertyValue('--to'));
+            const paint = (p) => {
+                num.textContent = before + (from + (to - from) * p).toFixed(decimals) + after;
+                bar.firstChild.style.width = `${(barFrom + (barTo - barFrom) * p) * 100}%`;
+            };
+            paint(0);
+            return { num, paint };
+        });
+
+        const runs = [];
+        const io = new IntersectionObserver((entries) => {
+            entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+                io.unobserve(e.target);
+                const { paint } = metrics.find((m) => m.num === e.target);
+                const state = { p: 0 };
+                runs.push(animate(state, {
+                    p: 1,
+                    duration: 1618,
+                    delay: i * 146,
+                    ease: 'inOutQuart',
+                    onUpdate: () => paint(state.p),
+                    onComplete: () => paint(1),
+                }));
+            });
+        }, { rootMargin: '0px 0px -9% 0px' });
+        metrics.forEach(({ num }) => io.observe(num));
+
+        return () => {
+            io.disconnect();
+            runs.forEach((r) => r.cancel());
+            metrics.forEach(({ paint }) => paint(1));
+        };
+    }, []);
+
+    // One highlight glides between the roles
+    useEffect(() => {
+        const nav = navRef.current;
+        const place = (glide) => {
+            const item = nav.querySelectorAll('.xs-nav-item')[active];
+            if (!item.offsetHeight) return; // list is hidden on phones
+            glideRef.current.style.height = `${item.offsetHeight}px`;
+            animate(glideRef.current, {
+                y: item.offsetTop,
+                ...(glide ? { ease: spring({ bounce: 0.2, duration: 500 }) } : { duration: 0 }),
+            });
+        };
+        place(!prefersReducedMotion());
+        let first = true; // an observer reports once straight away; that must not cut the glide short
+        const ro = new ResizeObserver(() => {
+            if (!first) place(false);
+            first = false;
+        });
+        ro.observe(nav);
+        return () => ro.disconnect();
+    }, [active]);
 
     const goTo = (i) => {
         const list = listRef.current;
@@ -146,22 +217,25 @@ const Experience = () => {
             <div className="xp-wrap xs-wrap">
                 <aside className="xs-side">
                     <h2 className="xp-title">Experience</h2>
-                    <ol className="xs-nav">
-                        {ROLES.map(({ company, hue }, i) => (
-                            <li key={company}>
-                                <button
-                                    type="button"
-                                    className={`xs-nav-item${active === i ? ' is-active' : ''}`}
-                                    style={{ '--hue': hue }}
-                                    aria-current={active === i ? 'step' : undefined}
-                                    onClick={() => goTo(i)}
-                                >
-                                    <span className="xs-nav-num">{pad(i + 1)}</span>
-                                    {company}
-                                </button>
-                            </li>
-                        ))}
-                    </ol>
+                    <div className="xs-nav" ref={navRef}>
+                        <span className="xs-nav-glide" ref={glideRef} style={{ '--hue': ROLES[active].hue }} aria-hidden="true" />
+                        <ol>
+                            {ROLES.map(({ company, hue }, i) => (
+                                <li key={company}>
+                                    <button
+                                        type="button"
+                                        className={`xs-nav-item${active === i ? ' is-active' : ''}`}
+                                        style={{ '--hue': hue }}
+                                        aria-current={active === i ? 'step' : undefined}
+                                        onClick={() => goTo(i)}
+                                    >
+                                        <span className="xs-nav-num">{pad(i + 1)}</span>
+                                        {company}
+                                    </button>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
                     <Link className="xp-resume" to="/resume">Full resume →</Link>
                 </aside>
 
@@ -170,17 +244,18 @@ const Experience = () => {
                         <Fragment key={company}>
                             <div className="xs-anchor" aria-hidden="true" />
                             <article
-                                className={`xs-card${seen.has(i) ? ' in-view' : ''}`}
+                                className="xs-card"
                                 style={{ '--hue': hue, zIndex: i + 1 }}
                             >
                                 <div
                                     className="xs-panel glow-card"
+                                    data-metric
                                     // set here too: the shared .glow-card rule would otherwise reset it to the base hue
                                     style={{ '--hue': hue }}
                                     onPointerMove={glowMove}
                                     onPointerLeave={glowLeave}
                                 >
-                                    <strong className="xp-num xs-hero">{hero.value}</strong>
+                                    <Num className="xs-hero" value={hero.value} from={hero.from} />
                                     <Bar from={hero.bar[0]} to={hero.bar[1]} />
                                     <span className="xs-hero-label">{hero.label}</span>
                                     {hero.note && <span className="xs-hero-note">{hero.note}</span>}
@@ -195,13 +270,13 @@ const Experience = () => {
 
                                     {stats && (
                                         <div className="xs-stats">
-                                            {stats.map((s, j) => (
-                                                <div className="xs-stat" key={s.label}>
+                                            {stats.map((s) => (
+                                                <div className="xs-stat" data-metric key={s.label}>
                                                     <div className="xs-stat-head">
                                                         <span className="xp-label">{s.label}</span>
-                                                        <strong className="xp-num">{s.value}</strong>
+                                                        <Num value={s.value} />
                                                     </div>
-                                                    <Bar from={s.bar[0]} to={s.bar[1]} delay={(j + 1) * 146} />
+                                                    <Bar from={s.bar[0]} to={s.bar[1]} />
                                                     <p>{s.text}</p>
                                                 </div>
                                             ))}

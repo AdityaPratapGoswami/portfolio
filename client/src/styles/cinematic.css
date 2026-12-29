@@ -143,6 +143,13 @@
     }
 }
 
+/* The name stays hidden behind the loader, then rises in letter by letter (Hero.jsx) */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-section:not(.hero-ready) h1 {
+        opacity: 0;
+    }
+}
+
 /* Centred hero: name, tagline and buttons stand between the slabs */
 .hero-centered {
     display: flex;
@@ -318,7 +325,7 @@
 }
 
 /* Before -> after bar: a tick marks the start, the fill slides to the end
-   once its block scrolls into view */
+   in step with its number (Experience.jsx) */
 .xp-bar {
     position: relative;
     height: 4px;
@@ -332,11 +339,6 @@
     width: calc(var(--from) * 100%);
     border-radius: inherit;
     background: hwb(var(--hue) 6% 45%); /* HSB 89/55 */
-    transition: width 1.618s var(--ease-out) calc(0.382s + var(--delay, 0ms));
-}
-
-.in-view .xp-bar span {
-    width: calc(var(--to) * 100%);
 }
 
 [data-theme="dark"] .xp-bar span {
@@ -360,7 +362,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .xp-bar span {
-        transition: none;
         width: calc(var(--to) * 100%);
     }
 }
@@ -544,6 +545,69 @@
     .xp-row-date { padding-top: 0; }
 }
 
+/* Final value for screen readers while the visible number runs */
+.xp-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* ============================== FLIGHT PATH ==============================
+   Draws with the scroll between About and Experience (FlightPath.jsx) */
+.flight {
+    overflow: clip;
+    pointer-events: none;
+}
+
+.flight svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.flight path {
+    fill: none;
+    vector-effect: non-scaling-stroke;
+}
+
+.flight .flight-plan {
+    stroke: var(--text-secondary);
+    stroke-width: 1px;
+    stroke-dasharray: 2 8;
+    opacity: 0.382;
+}
+
+.flight .flight-route {
+    stroke: hwb(var(--hue-1) 6% 45%);
+    stroke-width: 1.618px;
+    stroke-linecap: round;
+}
+
+.flight .flight-craft {
+    fill: var(--text-primary);
+    visibility: hidden; /* only flies when the animation is running */
+}
+
+[data-theme="dark"] .flight .flight-route {
+    stroke: hwb(var(--hue-1) 40% 11%);
+}
+
+.flight[data-live] .flight-craft {
+    visibility: visible;
+}
+
+/* Phones: a wider drawing than the screen keeps the climb and loop readable */
+@media (max-width: 720px) {
+    .flight svg {
+        width: 161.8%;
+        margin-left: -30.9%;
+    }
+}
+
 /* ====================== EXPERIENCE: STACKING CARDS ======================
    Each role is a sticky card pinned at --xs-top, so the next one slides over it.
    A sticky list beside the cards marks the role in view. Cards only pin when
@@ -573,16 +637,21 @@
 }
 
 .xs-nav {
+    position: relative;
+    width: 100%;
+}
+
+.xs-nav ol {
     list-style: none;
     margin: 0;
     padding: 0;
-    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
 .xs-nav-item {
+    position: relative; /* above the gliding highlight */
     width: 100%;
     display: flex;
     align-items: center;
@@ -616,17 +685,38 @@
 
 .xs-nav-item.is-active {
     color: var(--xp-text);
-    border-color: hwb(var(--hue) 6% 45%);
-    background: var(--xp-card);
-}
-
-[data-theme="dark"] .xs-nav-item.is-active {
-    border-color: hwb(var(--hue) 40% 11%);
 }
 
 .xs-nav-item.is-active .xs-nav-num {
-    background: hwb(var(--hue) 40% 11%);
     color: #0b0b0b;
+}
+
+/* One highlight (border, fill and number chip) that springs from role to role */
+.xs-nav-glide {
+    position: absolute;
+    inset: 0 0 auto;
+    box-sizing: border-box;
+    background: var(--xp-card);
+    border: 1px solid hwb(var(--hue) 6% 45%);
+    border-radius: 10px;
+    transition: border-color 0.382s var(--ease-out);
+}
+
+[data-theme="dark"] .xs-nav-glide {
+    border-color: hwb(var(--hue) 40% 11%);
+}
+
+.xs-nav-glide::before {
+    content: '';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 28px;
+    height: 24px;
+    translate: 0 -50%;
+    border-radius: 5px;
+    background: hwb(var(--hue) 40% 11%);
+    transition: background-color 0.382s var(--ease-out);
 }
 
 .xs-nav-item:focus-visible {
