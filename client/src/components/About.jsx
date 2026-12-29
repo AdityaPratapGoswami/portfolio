@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { animate } from 'animejs';
 import { glowMove } from '../hooks/motion';
 import { useScrollTrigger } from '../hooks/useScrollTrigger';
+import RiseHeading from './RiseHeading';
 
 // Animation timing constants
 const TOTAL_BARS = 8;
@@ -155,7 +156,7 @@ const About = () => {
                             </div>
                         </div>
                         <div className="about-copy">
-                        <h2>About Me</h2>
+                        <RiseHeading>About Me</RiseHeading>
                         <p>I'm someone who loves solving real user needs by understanding the psychology behind their choices. I started my journey through internships in web development and data analysis, where I learned how technology works from the inside and how data reveals user behaviour. That foundation naturally led me to product management, where after an internship I discovered how much I enjoy shaping products end-to-end. I'm thoughtful, collaborative, and motivated by building things that genuinely help people.</p>
                         </div>
                     </div>

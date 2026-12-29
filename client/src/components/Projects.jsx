@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { animate, stagger } from 'animejs';
 import { useScrollTrigger } from '../hooks/useScrollTrigger';
 import { glowLeave, glowMove } from '../hooks/motion';
+import RiseHeading from './RiseHeading';
 
 const Projects = () => {
     // Scroll trigger (animates once)
@@ -14,22 +15,9 @@ const Projects = () => {
     useEffect(() => {
         if (!sectionRef.current) return;
 
-        const title = sectionRef.current.querySelector('.section-title');
         const cards = sectionRef.current.querySelectorAll('.project-card');
 
         if (isVisible) {
-            // Animate section title
-            if (title) {
-                title.style.opacity = '0';
-                title.style.transform = 'translateY(20px)';
-                animate(title, {
-                    opacity: [0, 1],
-                    translateY: [20, 0],
-                    duration: 600,
-                    ease: 'outQuad'
-                });
-            }
-
             // Reset and animate cards
             cards.forEach((card) => {
                 card.style.opacity = '0';
@@ -67,7 +55,7 @@ const Projects = () => {
     return (
         <section id="projects" className="projects-section" ref={sectionRef}>
             <div className="container">
-                <h2 className="section-title">Selected Projects</h2>
+                <RiseHeading className="section-title">Selected Projects</RiseHeading>
                 <div className="projects-grid">
                     <Link to="/project/okr-task-tracker" target="_blank" className="project-card-link">
                         <article className="project-card glow-card" onPointerMove={glowMove} onPointerLeave={glowLeave}>

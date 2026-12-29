@@ -1,9 +1,11 @@
+import RiseHeading from './RiseHeading';
+
 const Footer = () => {
     return (
         <footer id="contact" className="site-footer">
             <div className="container">
                 <div className="footer-content">
-                    <h2>Let's Build Something Great.</h2>
+                    <RiseHeading>Let&apos;s Build Something Great.</RiseHeading>
                     <p>Open for Product Management roles</p>
                     <a href="mailto:adityapratapgoswami07@gmail.com"
                         className="email-link">adityapratapgoswami07@gmail.com</a>

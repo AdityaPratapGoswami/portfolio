@@ -2,6 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { animate, spring } from 'animejs';
 import { glowLeave, glowMove, prefersReducedMotion } from '../hooks/motion';
+import RiseHeading from './RiseHeading';
 
 // Roles, newest first. Each card stacks on the one before it as you scroll.
 // hue: the next colour in the palette (variables.css).
@@ -216,7 +217,7 @@ const Experience = () => {
         <section id="experience" className="xp xs">
             <div className="xp-wrap xs-wrap">
                 <aside className="xs-side">
-                    <h2 className="xp-title">Experience</h2>
+                    <RiseHeading className="xp-title">Experience</RiseHeading>
                     <div className="xs-nav" ref={navRef}>
                         <span className="xs-nav-glide" ref={glideRef} style={{ '--hue': ROLES[active].hue }} aria-hidden="true" />
                         <ol>

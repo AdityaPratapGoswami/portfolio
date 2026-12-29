@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import articles from '../articles';
 import { glowLeave, glowMove } from '../hooks/motion';
+import RiseHeading from './RiseHeading';
 
 // The three newest; the rest live on /article
 const Blogs = () => {
@@ -8,7 +9,7 @@ const Blogs = () => {
         <section id="blogs" className="blogs-section">
             <div className="container">
                 <div className="section-title-row">
-                    <h2 className="section-title">Latest Writing</h2>
+                    <RiseHeading className="section-title">Latest Writing</RiseHeading>
                     <Link to="/article" className="section-title-link">Read more articles &rarr;</Link>
                 </div>
                 <div className="blogs-grid">

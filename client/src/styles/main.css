@@ -309,19 +309,6 @@ p {
     background-color: var(--border-color);
 }
 
-/* Typewriter cursor animation */
-.cycling-typewriter .cursor {
-    display: inline-block;
-    animation: blink 1s step-end infinite;
-    margin-left: var(--space-3xs);
-    font-weight: 400;
-}
-
-@keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}
-
 /* Profile Image */
 .profile-card {
     position: relative;

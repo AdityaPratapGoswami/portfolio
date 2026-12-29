@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion } from '../hooks/motion';
 
 // instant: skip the loader and start as the settled grid (for pages without a loading screen)
 const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
@@ -26,6 +27,13 @@ const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
         const returnSpeed = 0.05;
         const explosionSpeed = 0.02;
         const loadingRadius = 60; // Slightly larger radius for 12 dots
+
+        // Ripple: a soft wave that spreads through the grid from each click
+        const rippleDuration = 1618;
+        const rippleReach = 618; // px the wave travels before it has faded out
+        const rippleBand = 90; // px either side of the wavefront that moves
+        const ripplePush = 10; // px a dot is carried outwards at the crest
+        let ripples = [];
 
         const createDots = () => {
             dots = [];
@@ -199,6 +207,13 @@ const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
             } else if (phase === 'grid') {
                 ctx.fillStyle = getThemeColor(1); // Full opacity
 
+                const now = performance.now();
+                ripples = ripples.filter((r) => now - r.start < rippleDuration);
+                const waves = ripples.map((r) => {
+                    const p = Math.max(0, now - r.start) / rippleDuration;
+                    return { x: r.x, y: r.y, front: rippleReach * (1 - (1 - p) ** 2), fade: 1 - p };
+                });
+
                 dots.forEach(dot => {
                     // Calculate distance to mouse
                     const dx = mouse.x - dot.x;
@@ -231,9 +246,25 @@ const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
                     dot.x += dot.vx;
                     dot.y += dot.vy;
 
+                    // The wave only shifts where a dot is drawn, never its physics
+                    let drawX = dot.x;
+                    let drawY = dot.y;
+                    let size = dotSize;
+                    waves.forEach((w) => {
+                        const wx = dot.originX - w.x;
+                        const wy = dot.originY - w.y;
+                        const d = Math.hypot(wx, wy) || 1;
+                        const off = Math.abs(d - w.front) / rippleBand;
+                        if (off >= 1) return;
+                        const crest = Math.cos(off * Math.PI / 2) ** 2 * w.fade;
+                        drawX += (wx / d) * ripplePush * crest;
+                        drawY += (wy / d) * ripplePush * crest;
+                        size += dotSize * crest;
+                    });
+
                     // Draw dot
                     ctx.beginPath();
-                    ctx.arc(dot.x, dot.y, dotSize, 0, Math.PI * 2);
+                    ctx.arc(drawX, drawY, size, 0, Math.PI * 2);
                     ctx.fill();
                 });
             }
@@ -248,6 +279,18 @@ const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
 
             mouse.x = e.clientX;
             mouse.y = e.clientY;
+        };
+
+        // Covers the theme switch too, since that is a click
+        const handleClick = (e) => {
+            if (phase !== 'grid' || prefersReducedMotion()) return;
+            let { clientX: x, clientY: y } = e;
+            if (e.detail === 0) { // pressed from the keyboard: start at the control itself
+                const r = e.target.getBoundingClientRect();
+                x = r.left + r.width / 2;
+                y = r.top + r.height / 2;
+            }
+            ripples = [...ripples.slice(-2), { x, y, start: performance.now() }];
         };
 
         const handleResize = () => {
@@ -266,10 +309,12 @@ const BackgroundCanvas = ({ onLoaded, className, instant = false }) => {
 
         window.addEventListener('resize', handleResize);
         window.addEventListener('mousemove', handleMouseMove);
+        window.addEventListener('click', handleClick);
 
         return () => {
             window.removeEventListener('resize', handleResize);
             window.removeEventListener('mousemove', handleMouseMove);
+            window.removeEventListener('click', handleClick);
             cancelAnimationFrame(animationFrameId);
             clearTimeout(explodeTimer);
         };

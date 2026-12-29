@@ -150,6 +150,30 @@
     }
 }
 
+/* Moved towards the cursor by Magnetic.jsx */
+.magnetic {
+    display: inline-flex;
+}
+
+/* Section headings rise from behind a hidden edge (RiseHeading.jsx). The padding keeps
+   descenders inside the mask; the matching margin means the heading takes no extra space. */
+.mask-title-edge {
+    display: block;
+    overflow: hidden;
+    padding: 0.146em 0.09em 0.236em;
+    margin: -0.146em -0.09em -0.236em;
+}
+
+.mask-title-line {
+    display: block;
+    translate: 0 138.2%;
+    transition: translate 1s var(--ease-out);
+}
+
+.mask-title.is-up .mask-title-line {
+    translate: 0 0;
+}
+
 /* Centred hero: name, tagline and buttons stand between the slabs */
 .hero-centered {
     display: flex;
@@ -1309,6 +1333,7 @@
         opacity: 1 !important;
     }
 
+    .mask-title-line,
     .closing-line > span {
         translate: 0 0;
         transition: none;

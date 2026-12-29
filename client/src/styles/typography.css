@@ -31,7 +31,7 @@ h3 {
     font-size: var(--fs-3xl);
 }
 
-.cycling-typewriter {
+.role-scramble {
     min-height: 1.618em;
     /* Prevents layout shift when text is empty */
 }
