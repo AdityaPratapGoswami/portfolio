@@ -1,3 +1,4 @@
+import ArtOfBeingBoring from './ArtOfBeingBoring';
 import DesignersItsDoneBro from './DesignersItsDoneBro';
 import IdeasAreEasy from './IdeasAreEasy';
 import AbsoluteFreedomIsMeaningless from './AbsoluteFreedomIsMeaningless';
@@ -6,6 +7,24 @@ import EmotionalIntelligence from './EmotionalIntelligence';
 
 // Newest first. The Blogs section and the /article/:slug route both read from this list.
 const articles = [
+    {
+        slug: 'the-art-of-being-boring',
+        title: 'The Art of Being Boring',
+        date: 'Dec 29, 2026',
+        readTime: '6 min read',
+        excerpt: 'People call me boring, and I feel a little proud. Why a bored mind has better ideas, why some people prefer electric shocks to their own thoughts, and why I trust dal.',
+        toc: [
+            { id: 'not-a-creative-guy', label: 'Not a Creative Guy' },
+            { id: 'boring-101', label: 'Boring 101' },
+            { id: 'room-to-wander', label: 'Room to Wander' },
+            { id: 'shock-therapy', label: 'Shock Therapy' },
+            { id: 'in-dal-we-trust', label: 'In Dal We Trust' },
+            { id: 'the-hidden-bill', label: 'The Hidden Bill' },
+            { id: 'boring-not-dull', label: 'Boring, Not Dull' },
+            { id: 'references', label: 'References' },
+        ],
+        Body: ArtOfBeingBoring,
+    },
     {
         slug: 'designers-its-done-bro',
         title: "Designers, It's Done Bro (Not Really)",
