@@ -143,10 +143,27 @@
     }
 }
 
-/* The name stays hidden behind the loader, then rises in letter by letter (Hero.jsx) */
+/* Nothing in the hero shows behind the loader. Once it clears, the name rises in letter
+   by letter (Hero.jsx) and the tagline and buttons follow it. */
+.hero-section:not(.hero-ready) :is(h1, .tagline, .hero-actions) {
+    opacity: 0;
+    visibility: hidden;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    .hero-section:not(.hero-ready) h1 {
+    .hero-ready :is(.tagline, .hero-actions) {
+        animation: hero-follow 1s var(--ease-out) 0.618s backwards;
+    }
+
+    .hero-ready .hero-actions {
+        animation-delay: 0.764s;
+    }
+}
+
+@keyframes hero-follow {
+    from {
         opacity: 0;
+        translate: 0 1rem;
     }
 }
 
