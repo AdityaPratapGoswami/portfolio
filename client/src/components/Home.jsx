@@ -3,7 +3,6 @@ import Navbar from './Navbar';
 import Hero from './Hero';
 import Statement from './Statement';
 import About from './About';
-import FlightPath from './FlightPath';
 import Experience from './Experience';
 import Proof from './Proof';
 import Projects from './Projects';
@@ -37,7 +36,6 @@ const HomeContent = () => {
                     <Hero />
                     <Statement />
                     <About />
-                    <FlightPath />
                     <Experience />
                     <Proof />
                     <Projects />

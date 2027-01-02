@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { animate } from 'animejs';
 import { glowMove } from '../hooks/motion';
 import { useScrollTrigger } from '../hooks/useScrollTrigger';
+import FlightLog from './FlightLog';
 import RiseHeading from './RiseHeading';
+import ToolOrbit from './ToolOrbit';
 
 // Animation timing constants
 const TOTAL_BARS = 8;
@@ -168,21 +170,7 @@ const About = () => {
                     {/* Education Card */}
                     <div className="bento-card education-card">
                         <h3>Education</h3>
-                        <div className="edu-item">
-                            <p>B.Tech, Aerospace Engineering</p>
-                            <span className="year">2027 </span>
-                            <strong>IIT Bombay</strong>
-                        </div>
-                        <div className="edu-item">
-                            <p>Class 12th</p>
-                            <span className="year">2020 </span>
-                            <strong>Lav Kush Modal Scool, Sri Ganganagar</strong>
-                        </div>
-                        <div className="edu-item">
-                            <p>Class 10th</p>
-                            <span className="year">2018 </span>
-                            <strong>Mayoor School, Sri Ganganagar</strong>
-                        </div>
+                        <FlightLog />
                     </div>
 
                     {/* Skills Card */}
@@ -218,17 +206,10 @@ const About = () => {
                         </div>
                     </div>
 
-                    {/* Tech Stack Card */}
+                    {/* Tools */}
                     <div className="bento-card tools-card">
                         <h3>Tools</h3>
-                        <div className="tags">
-                            <span>Figma</span>
-                            <span>SQL</span>
-                            <span>Python</span>
-                            <span>Power BI</span>
-                            <span>Tableau</span>
-                            <span>JIRA</span>
-                        </div>
+                        <ToolOrbit />
                     </div>
                 </div>
             </div>

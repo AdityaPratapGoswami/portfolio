@@ -456,7 +456,7 @@ p {
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--text-secondary);
-    width: 100px;
+    width: 112px;
     /* Fixed width to prevent layout shift during animation */
     flex-shrink: 0;
     /* Prevent shrinking */
@@ -560,71 +560,17 @@ p {
 }
 
 .skills-card {
-    grid-column: span 1;
-}
-
-.tools-card {
     grid-column: span 2;
 }
 
-.education-card {
-    grid-column: span 1;
-}
-
-.edu-item {
-    margin-bottom: var(--space-md);
-    padding-bottom: var(--space-sm);
-    border-bottom: 1px solid var(--border-color);
-}
-
-.edu-item p {
-    font-family: var(--font-body);
-    font-size: var(--fs-base);
-    font-weight: 500;
-    color: var(--text-primary);
-    margin-bottom: var(--space-3xs);
-}
-
-.edu-item .year {
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    color: var(--text-secondary);
-    letter-spacing: var(--tracking-mono);
-}
-
-.edu-item strong {
-    display: block;
-    font-family: var(--font-body);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin-top: var(--space-3xs);
-}
-
-.edu-item:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-    margin-top: var(--space-sm);
-}
-
-.tags span {
-    background: var(--bg-body);
-    padding: var(--space-2xs) var(--space-xs);
-    border-radius: var(--border-radius-pill);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
+/* No card: the climb and the orbit sit straight on the page */
+.education-card,
+.tools-card {
+    grid-column: span 2;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: var(--space-lg) 0;
 }
 
 /* Experience Timeline */
